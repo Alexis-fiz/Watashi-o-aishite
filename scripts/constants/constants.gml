@@ -1,0 +1,3 @@
+#macro LANE_SPACING 48
+#macro PLAYER_SPACING 54
+#macro PLAYER_INDEX 2
