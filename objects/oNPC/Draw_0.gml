@@ -1,4 +1,5 @@
 // Draw sprite normally first
+draw_sprite(sShadow,0,x,y)
 draw_self();
 
 // 1. Wander radius line

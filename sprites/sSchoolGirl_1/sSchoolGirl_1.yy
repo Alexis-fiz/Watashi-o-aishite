@@ -3,8 +3,8 @@
   "%Name":"sSchoolGirl_1",
   "bboxMode":0,
   "bbox_bottom":285,
-  "bbox_left":0,
-  "bbox_right":103,
+  "bbox_left":1,
+  "bbox_right":104,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"fd34afcb-c885-4413-8ef6-195fe4bbabee","name":"fd34afcb-c885-4413-8ef6-195fe4bbabee","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"5823f64c-23e7-4822-847e-afaf877d4372","name":"5823f64c-23e7-4822-847e-afaf877d4372","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":286,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"494c8b43-330e-4b39-af3d-6fa541fff4f4","blendMode":0,"displayName":"default","isLocked":false,"name":"494c8b43-330e-4b39-af3d-6fa541fff4f4","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"01ccb76c-588c-484f-aeab-ce1f94bab090","blendMode":0,"displayName":"default","isLocked":false,"name":"01ccb76c-588c-484f-aeab-ce1f94bab090","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sSchoolGirl_1",
   "nineSlice":null,
@@ -69,13 +69,13 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"fd34afcb-c885-4413-8ef6-195fe4bbabee","path":"sprites/sSchoolGirl_1/sSchoolGirl_1.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"b0245a4e-6dea-41cf-8eab-ce7371701e85","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5823f64c-23e7-4822-847e-afaf877d4372","path":"sprites/sSchoolGirl_1/sSchoolGirl_1.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"cf7359d2-1f62-42bf-8f0d-ea9aee708b09","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":52,
+    "xorigin":68,
     "yorigin":286,
   },
   "swatchColours":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":104,
+  "width":136,
 }
