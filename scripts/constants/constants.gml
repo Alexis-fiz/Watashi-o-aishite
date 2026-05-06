@@ -1,3 +1,19 @@
 #macro LANE_SPACING 46
 #macro PLAYER_SPACING 52
 #macro PLAYER_INDEX 2
+
+#macro RESOLUTION_WIDTH 1280
+#macro RESOLUTION_HEIGHT 720
+
+#macro TRANSITION_SPEED 0.05
+#macro OUT 0
+#macro IN 1
+
+
+enum TRANS_TYPE {
+	SLIDE,
+	FADE,
+	PUSH,
+	STAR,
+	WIPE
+}
