@@ -2,16 +2,17 @@
 if (wait_timer > 0) {
     wait_timer--;
 } else {
-
-    // If reached target, pick a new one
-    if (abs(x - target_x) < 2) {
-        target_x = home_x + random_range(-wander_radius, wander_radius);
-        wait_timer = irandom_range(wait_min, wait_max);
-    }
-
-    // Move toward target
-    var dir = sign(target_x - x);
-    x += dir * move_speed;
+	if (moving) { 
+		// If reached target, pick a new one
+	    if (abs(x - target_x) < 2) {
+	        target_x = home_x + random_range(-wander_radius, wander_radius);
+	        wait_timer = irandom_range(wait_min, wait_max);
+	    }
+	    // Move toward target
+	    var dir = sign(target_x - x);
+	    x += dir * move_speed;
+	}
+   
 }
 
 // Clamp to allowed range

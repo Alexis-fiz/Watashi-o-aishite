@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"playerStateFree",
+  "%Name":"player_state_free",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"playerStateFree",
+  "name":"player_state_free",
   "parent":{
     "name":"scripts",
     "path":"folders/scripts.yy",

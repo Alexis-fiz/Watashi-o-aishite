@@ -4,7 +4,7 @@ home_x = x;
 // Movement settings (defaults)
 wander_radius = 40;
 move_speed = 1;
-
+moving = true;
 // Target system
 target_x = x;
 

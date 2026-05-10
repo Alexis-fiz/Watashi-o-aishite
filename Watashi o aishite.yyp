@@ -34,7 +34,6 @@
   "name":"Watashi o aishite",
   "resources":[
     {"id":{"name":"oArrowUp","path":"objects/oArrowUp/oArrowUp.yy",},},
-    {"id":{"name":"oBeam","path":"objects/oBeam/oBeam.yy",},},
     {"id":{"name":"oCamera","path":"objects/oCamera/oCamera.yy",},},
     {"id":{"name":"oGame","path":"objects/oGame/oGame.yy",},},
     {"id":{"name":"oNPC","path":"objects/oNPC/oNPC.yy",},},
@@ -48,8 +47,8 @@
     {"id":{"name":"room_floor2","path":"rooms/room_floor2/room_floor2.yy",},},
     {"id":{"name":"constants","path":"scripts/constants/constants.yy",},},
     {"id":{"name":"player_functions","path":"scripts/player_functions/player_functions.yy",},},
-    {"id":{"name":"playerStateBeam","path":"scripts/playerStateBeam/playerStateBeam.yy",},},
-    {"id":{"name":"playerStateFree","path":"scripts/playerStateFree/playerStateFree.yy",},},
+    {"id":{"name":"player_state_aim","path":"scripts/player_state_aim/player_state_aim.yy",},},
+    {"id":{"name":"player_state_free","path":"scripts/player_state_free/player_state_free.yy",},},
     {"id":{"name":"utils","path":"scripts/utils/utils.yy",},},
     {"id":{"name":"sArrowUp","path":"sprites/sArrowUp/sArrowUp.yy",},},
     {"id":{"name":"sBackGround","path":"sprites/sBackGround/sBackGround.yy",},},

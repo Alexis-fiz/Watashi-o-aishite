@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"playerStateBeam",
+  "%Name":"player_state_aim",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"playerStateBeam",
+  "name":"player_state_aim",
   "parent":{
     "name":"scripts",
     "path":"folders/scripts.yy",
