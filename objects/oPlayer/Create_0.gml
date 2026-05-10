@@ -9,6 +9,7 @@ facing = 1;
 
 // Targeting
 target = noone;
+aim_buffer_frames = 0; // Buffer to prevent flickering between free and aim states
 
 current_state = PlayerStateFree;
 

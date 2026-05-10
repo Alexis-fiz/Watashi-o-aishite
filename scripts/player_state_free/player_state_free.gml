@@ -19,11 +19,10 @@ function PlayerStateFree() {
     );
 
     if (hover_target != noone) {
-        target = hover_target
-		current_state = playerStateAim;
+        target = hover_target;
+        current_state = playerStateAim;
+        aim_buffer_frames = 6; // Buffer frames to prevent flickering
     }
-
-    target = noone;
 
     var is_sprinting = keyboard_check(vk_shift);
 
