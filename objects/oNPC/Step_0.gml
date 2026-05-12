@@ -10,6 +10,10 @@ if (wait_timer > 0) {
 	    }
 	    // Move toward target
 	    var dir = sign(target_x - x);
+	    if (dir != 0) {
+	        facing = dir;
+	        image_xscale = facing;
+	    }
 	    x += dir * move_speed;
 	}
    

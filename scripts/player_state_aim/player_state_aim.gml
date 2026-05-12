@@ -2,10 +2,22 @@ function playerStateAim() {
 	sprite_index = sPlayer;
     current_speed = 0;
 
-	with (target) {
+    with (target) {
 		moving = false;
+		being_targeted = true;
 		// lower his movespeed
 	}
+
+
+	if (target != noone && instance_exists(target)) {
+		var turn_direction = oPlayer.x - target.x;
+		if (turn_direction != 0) {
+			target.facing = sign(turn_direction);
+		}
+		target.image_xscale = target.facing;
+	}
+
+	holding_beam = mouse_check_button(mb_left);
 
 	// Decrement buffer frames
 	if (aim_buffer_frames > 0) {
@@ -21,20 +33,17 @@ function playerStateAim() {
 		true    // notme
 	);
 
+
 	// If not hovering over target and buffer is done, return to free state
 	if (hover_target != target && aim_buffer_frames == 0) {
 		current_state = PlayerStateFree;
 		with (target) {
 			moving = true;
+			being_targeted = false;
 		}
 		target = noone;
 		return;
 	}
 
-	// If clicking, go to beam state
-	if (mouse_check_button_pressed(mb_left)) {
-		log("Firing beam at: " + string(target));
-		//current_state = playerStateBeam;
-	}
     return;
 }
