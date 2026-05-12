@@ -52,6 +52,7 @@
     {"id":{"name":"utils","path":"scripts/utils/utils.yy",},},
     {"id":{"name":"sArrowUp","path":"sprites/sArrowUp/sArrowUp.yy",},},
     {"id":{"name":"sBackGround","path":"sprites/sBackGround/sBackGround.yy",},},
+    {"id":{"name":"sBoyHit","path":"sprites/sBoyHit/sBoyHit.yy",},},
     {"id":{"name":"sPlayer","path":"sprites/sPlayer/sPlayer.yy",},},
     {"id":{"name":"sSchoolBoy","path":"sprites/sSchoolBoy/sSchoolBoy.yy",},},
     {"id":{"name":"sSchoolGirl_1","path":"sprites/sSchoolGirl_1/sSchoolGirl_1.yy",},},

@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"sSchoolBoy",
   "bboxMode":2,
-  "bbox_bottom":112,
+  "bbox_bottom":86,
   "bbox_left":36,
   "bbox_right":105,
   "bbox_top":10,

@@ -9,9 +9,11 @@ facing = 1;
 
 // Targeting
 target = noone;
+followers = [];
 aim_buffer_frames = 0; // Buffer to prevent flickering between free and aim states
 
 current_state = PlayerStateFree;
+
 
 scr_set_lane(PLAYER_INDEX, PLAYER_SPACING); 
 depth = -y;
