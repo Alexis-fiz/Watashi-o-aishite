@@ -3,6 +3,9 @@ event_inherited();
 
 if (being_targeted) {
     if (instance_exists(oPlayer) && oPlayer.holding_beam) {
+		if (!alert_nearby) {
+			alert_nearby = true;
+		}
 		sprite_index = sBoyHit;
         love_progress += 1; // Adjust rate as needed
         if (love_progress >= love_required) {

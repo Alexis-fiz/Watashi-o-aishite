@@ -6,6 +6,7 @@ love_progress = 0;
 love_required = 100;
 being_targeted = false;
 captured = false;
+alert_nearby = false;
 
 facing = 1;
 image_xscale = 1;

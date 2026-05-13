@@ -7,7 +7,7 @@ for (var i = 0; i < array_length(followers); i++) {
     draw_sprite_ext(
         f.sprite,
         0,
-        f.x - (50 * facing),
+        f.x - (35 * facing),
         f.y,
         facing,
         1,
@@ -15,5 +15,5 @@ for (var i = 0; i < array_length(followers); i++) {
         c_white,
         0.6
     );
-	draw_sprite(sShadow, 0, f.x - (50 * facing), f.y)
+	draw_sprite(sShadow, 0, f.x - (35 * facing), f.y)
 }

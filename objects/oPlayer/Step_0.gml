@@ -3,13 +3,13 @@ current_state();
 
 for (var i = 0; i < array_length(followers); i++) {
     var f = followers[i];
-    var spacing = 120;
+    var spacing = 110;
     var target_x =
         x - ((i + 1) * spacing * facing);
     var hover_speed = 0.003;
     var target_y =
-        y + sin(current_time * hover_speed + i) * 40;
-    f.x = lerp(f.x, target_x, 0.08);
+        y + sin(current_time * hover_speed + i) * 35;
+    f.x = lerp(f.x, target_x, 0.1);
     f.y = lerp(f.y, target_y, 0.08);
 
     followers[i] = f;
