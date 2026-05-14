@@ -1,3 +1,5 @@
+game_set_speed(60, gamespeed_fps);
+
 // Total lanes
 global.lane_count = 5;
 global.lane_y = array_create(global.lane_count);

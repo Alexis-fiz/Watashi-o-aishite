@@ -1,20 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"oSchoolGirl_2",
+  "%Name":"oPosters",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"oSchoolGirl_2",
+  "name":"oPosters",
   "overriddenProperties":[],
   "parent":{
-    "name":"Girls",
-    "path":"folders/objects/NPC/Girls.yy",
+    "name":"Decorations",
+    "path":"folders/objects/Decorations.yy",
   },
-  "parentObjectId":{
-    "name":"oNPC",
-    "path":"objects/oNPC/oNPC.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -33,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sSchoolGirl_1",
-    "path":"sprites/sSchoolGirl_1/sSchoolGirl_1.yy",
+    "name":"sPosters",
+    "path":"sprites/sPosters/sPosters.yy",
   },
   "spriteMaskId":null,
   "visible":true,

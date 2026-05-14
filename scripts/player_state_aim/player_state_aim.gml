@@ -1,49 +1,93 @@
 function playerStateAim() {
-	sprite_index = sPlayer;
+
+    //--------------------------------------------------
+    // PLAYER LOCKED IN AIM MODE
+    //--------------------------------------------------
+    sprite_index = sPlayer;
+
     current_speed = 0;
 
+    //--------------------------------------------------
+    // VALID TARGET CHECK
+    //--------------------------------------------------
+    if (target == noone || !instance_exists(target)) {
+        current_state = PlayerStateFree;
+        target = noone;
+        return;
+    }
+
+    //--------------------------------------------------
+    // TARGET BEHAVIOR
+    //--------------------------------------------------
     with (target) {
-		moving = false;
-		being_targeted = true;
-		// lower his movespeed
-	}
+        moving = false;
+        being_targeted = true;
+    }
+
+    //--------------------------------------------------
+    // TARGET LOOKS AT PLAYER
+    //--------------------------------------------------
+    var turn_direction = x - target.x;
+
+    if (turn_direction != 0) {
+        target.facing = sign(turn_direction);
+    }
+
+    target.image_xscale = target.facing;
+
+    //--------------------------------------------------
+    // HOLDING BEAM
+    //--------------------------------------------------
+    holding_beam = mouse_check_button(mb_left);
 
 
-	if (target != noone && instance_exists(target)) {
-		var turn_direction = oPlayer.x - target.x;
-		if (turn_direction != 0) {
-			target.facing = sign(turn_direction);
-		}
-		target.image_xscale = target.facing;
-	}
+    //--------------------------------------------------
+    // AIM BUFFER TIMER
+    //--------------------------------------------------
+    if (aim_buffer_frames > 0) {
+        aim_buffer_frames--;
+    }
 
-	holding_beam = mouse_check_button(mb_left);
+    //--------------------------------------------------
+    // CURRENT HOVER TARGET
+    //--------------------------------------------------
+    var hover_target = collision_point(
+        mouse_x,
+        mouse_y,
+        oSchoolBoy,
+        true,
+        true
+    );
 
-	// Decrement buffer frames
-	if (aim_buffer_frames > 0) {
-		aim_buffer_frames--;
-	}
+    //--------------------------------------------------
+    // DETERMINE IF AIM SHOULD STOP
+    //--------------------------------------------------
+    var stop_aiming = false;
 
-	// Check if mouse is still hovering over target
-	var hover_target = collision_point(
-		mouse_x,
-		mouse_y,
-		oSchoolBoy,
-		true,   // precise collision
-		true    // notme
-	);
+    // Released mouse button
+    if (!mouse_check_button(mb_left)) {
+        stop_aiming = true;
+    }
 
+    // Mouse left target
+    if (hover_target != target && aim_buffer_frames == 0) {
+        stop_aiming = true;
+    }
 
-	// If not hovering over target and buffer is done, return to free state
-	if (hover_target != target && aim_buffer_frames == 0) {
-		current_state = PlayerStateFree;
-		with (target) {
-			moving = true;
-			being_targeted = false;
-		}
-		target = noone;
-		return;
-	}
-
+    //--------------------------------------------------
+    // EXIT AIM STATE
+    //--------------------------------------------------
+    if (stop_aiming) {
+        current_state = PlayerStateFree;
+        if (target != noone && instance_exists(target)) {
+            with (target) {
+                moving = true;
+                being_targeted = false;
+            }
+        }
+        target = noone;
+        holding_beam = false;
+        return;
+    }
     return;
 }

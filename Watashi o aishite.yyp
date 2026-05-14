@@ -2,7 +2,7 @@
   "$GMProject":"v1",
   "%Name":"Watashi o aishite",
   "AudioGroups":[
-    {"$GMAudioGroup":"","%Name":"audiogroup_default","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
     "children":[],
@@ -11,6 +11,7 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"objects","folderPath":"folders/objects.yy","name":"objects","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Decorations","folderPath":"folders/objects/Decorations.yy","name":"Decorations","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Managers","folderPath":"folders/objects/Managers.yy","name":"Managers","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"NPC","folderPath":"folders/objects/NPC.yy","name":"NPC","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Boys","folderPath":"folders/objects/NPC/Boys.yy","name":"Boys","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -35,12 +36,13 @@
   "resources":[
     {"id":{"name":"oArrowUp","path":"objects/oArrowUp/oArrowUp.yy",},},
     {"id":{"name":"oCamera","path":"objects/oCamera/oCamera.yy",},},
+    {"id":{"name":"oFloorNumbers","path":"objects/oFloorNumbers/oFloorNumbers.yy",},},
     {"id":{"name":"oGame","path":"objects/oGame/oGame.yy",},},
     {"id":{"name":"oNPC","path":"objects/oNPC/oNPC.yy",},},
     {"id":{"name":"oPlayer","path":"objects/oPlayer/oPlayer.yy",},},
+    {"id":{"name":"oPosters","path":"objects/oPosters/oPosters.yy",},},
     {"id":{"name":"oSchoolBoy","path":"objects/oSchoolBoy/oSchoolBoy.yy",},},
-    {"id":{"name":"oSchoolGirl_1","path":"objects/oSchoolGirl_1/oSchoolGirl_1.yy",},},
-    {"id":{"name":"oSchoolGirl_2","path":"objects/oSchoolGirl_2/oSchoolGirl_2.yy",},},
+    {"id":{"name":"oSchoolGirl","path":"objects/oSchoolGirl/oSchoolGirl.yy",},},
     {"id":{"name":"oTransition","path":"objects/oTransition/oTransition.yy",},},
     {"id":{"name":"oWall","path":"objects/oWall/oWall.yy",},},
     {"id":{"name":"room_floor1","path":"rooms/room_floor1/room_floor1.yy",},},
@@ -54,6 +56,8 @@
     {"id":{"name":"sBackGround","path":"sprites/sBackGround/sBackGround.yy",},},
     {"id":{"name":"sBoyHit","path":"sprites/sBoyHit/sBoyHit.yy",},},
     {"id":{"name":"sPlayer","path":"sprites/sPlayer/sPlayer.yy",},},
+    {"id":{"name":"sPosters","path":"sprites/sPosters/sPosters.yy",},},
+    {"id":{"name":"Sprite10","path":"sprites/Sprite10/Sprite10.yy",},},
     {"id":{"name":"sSchoolBoy","path":"sprites/sSchoolBoy/sSchoolBoy.yy",},},
     {"id":{"name":"sSchoolGirl_1","path":"sprites/sSchoolGirl_1/sSchoolGirl_1.yy",},},
     {"id":{"name":"sShadow","path":"sprites/sShadow/sShadow.yy",},},
