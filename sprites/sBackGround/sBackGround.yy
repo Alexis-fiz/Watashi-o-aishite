@@ -12,18 +12,18 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"8fb5ba7a-c587-4ab8-8965-0a0d0d2b207b","name":"8fb5ba7a-c587-4ab8-8965-0a0d0d2b207b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"eaa80161-3a96-4d20-8546-eb81431f36b4","name":"eaa80161-3a96-4d20-8546-eb81431f36b4","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":720,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"d2839557-d236-4203-abf7-8781a39b265a","blendMode":0,"displayName":"default","isLocked":false,"name":"d2839557-d236-4203-abf7-8781a39b265a","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"3ce96478-e5d2-414b-90db-1139585a1fd8","blendMode":0,"displayName":"default","isLocked":false,"name":"3ce96478-e5d2-414b-90db-1139585a1fd8","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sBackGround",
   "nineSlice":null,
-  "origin":1,
+  "origin":7,
   "parent":{
     "name":"sprites",
     "path":"folders/sprites.yy",
@@ -69,14 +69,14 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8fb5ba7a-c587-4ab8-8965-0a0d0d2b207b","path":"sprites/sBackGround/sBackGround.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"211e70ef-7ff0-4420-8f8c-c2482fee2e76","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"eaa80161-3a96-4d20-8546-eb81431f36b4","path":"sprites/sBackGround/sBackGround.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"5fb26840-d83f-4b9e-92f5-e803d144b487","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
     "xorigin":3150,
-    "yorigin":0,
+    "yorigin":720,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

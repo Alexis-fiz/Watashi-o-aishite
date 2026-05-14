@@ -1,7 +1,12 @@
-event_inherited();
+home_x = x;
+wander_radius = 40;
+move_speed = 1;
+moving = true;
+target_x = x;
 
-wander_radius = 200;
-move_speed = 0.8;
+wait_timer = irandom_range(20, 60);
+wait_min = 20;
+wait_max = 60;
 
 love_progress = 0;
 love_required = 100;

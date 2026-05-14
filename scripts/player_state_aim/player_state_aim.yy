@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"player_state_aim",
   "parent":{
-    "name":"scripts",
-    "path":"folders/scripts.yy",
+    "name":"states",
+    "path":"folders/objects/Player/states.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
