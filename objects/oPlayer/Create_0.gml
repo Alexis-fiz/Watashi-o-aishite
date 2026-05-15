@@ -11,6 +11,7 @@ facing = 1;
 target = noone;
 followers = [];
 aim_buffer_frames = 0; // Buffer to prevent flickering between free and aim states
+aim_lock_timer = 0;
 
 current_state = PlayerStateFree;
 

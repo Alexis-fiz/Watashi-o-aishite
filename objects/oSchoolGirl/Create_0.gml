@@ -9,6 +9,13 @@ wander_radius = 350;
 move_speed = 1.5;
 
 alerted = false;
+alert_target = noone;
 
-scr_set_lane(1, LANE_SPACING); 
+// NEW: recovery system
+alert_recover_timer = 0;
+
+facing = 1;
+image_xscale = 1;
+
+scr_set_lane(1, LANE_SPACING);
 depth = -y;

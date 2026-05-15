@@ -5,8 +5,6 @@ function playerStateAim() {
     //--------------------------------------------------
     sprite_index = sPlayer;
 
-    current_speed = 0;
-
     //--------------------------------------------------
     // VALID TARGET CHECK
     //--------------------------------------------------
@@ -20,7 +18,9 @@ function playerStateAim() {
     // TARGET BEHAVIOR
     //--------------------------------------------------
     with (target) {
-        moving = false;
+        if (movement_pause_timer <= 0) {
+            movement_pause_timer = 50;
+        }
         being_targeted = true;
     }
 
@@ -81,8 +81,8 @@ function playerStateAim() {
         current_state = PlayerStateFree;
         if (target != noone && instance_exists(target)) {
             with (target) {
-                moving = true;
                 being_targeted = false;
+                movement_pause_timer = 0;
             }
         }
         target = noone;

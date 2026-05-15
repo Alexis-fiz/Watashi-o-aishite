@@ -17,12 +17,21 @@ function PlayerStateFree() {
         true,   // precise collision
         true    // notme
     );
+	
+	if (hover_target != noone) {
+		//TODO set aiming sprite 
+	    target = hover_target;
+	    target.movement_pause_timer = 50;
+		
+		// make target look at player
+	    target.facing = sign(oPlayer.x - target.x);
+	    target.image_xscale = target.facing;
+	}
 
-    if (hover_target != noone) {
-        target = hover_target;
-        current_state = playerStateAim;
-        aim_buffer_frames = 6; // Buffer frames to prevent flickering
-    }
+	if (hover_target != noone && mouse_check_button(mb_left)) {
+	    target = hover_target;
+	    current_state = playerStateAim;
+	}
 
     var is_sprinting = keyboard_check(vk_shift);
 
