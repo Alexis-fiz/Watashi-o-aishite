@@ -21,5 +21,5 @@ movement_pause_timer = 0;
 facing = 1;
 image_xscale = 1;
 
-scr_set_lane(4, LANE_SPACING);
+scr_set_lane(0, LANE_SPACING);
 depth = -y;

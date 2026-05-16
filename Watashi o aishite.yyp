@@ -2,7 +2,7 @@
   "$GMProject":"v1",
   "%Name":"Watashi o aishite",
   "AudioGroups":[
-    {"$GMAudioGroup":"","%Name":"audiogroup_default","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
     "children":[],
@@ -36,6 +36,7 @@
   "name":"Watashi o aishite",
   "resources":[
     {"id":{"name":"oArrowUp","path":"objects/oArrowUp/oArrowUp.yy",},},
+    {"id":{"name":"oBeam","path":"objects/oBeam/oBeam.yy",},},
     {"id":{"name":"oCamera","path":"objects/oCamera/oCamera.yy",},},
     {"id":{"name":"oFloorNumbers","path":"objects/oFloorNumbers/oFloorNumbers.yy",},},
     {"id":{"name":"oGame","path":"objects/oGame/oGame.yy",},},

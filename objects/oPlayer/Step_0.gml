@@ -14,3 +14,16 @@ for (var i = 0; i < array_length(followers); i++) {
 
     followers[i] = f;
 }
+
+if (mouse_check_button_pressed(mb_left)) {
+    var t = collision_point(mouse_x, mouse_y, oSchoolBoy, true, true);
+
+    if (t != noone) {
+        target = t;
+
+        var beam = instance_create_layer(x, y, "FX", oBeam);
+        beam.target = t;
+        beam.owner = id;
+        beam.travel_time = 60; // 1 second at 60fps
+    }
+}
