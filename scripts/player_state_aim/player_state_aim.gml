@@ -1,29 +1,12 @@
 function PlayerStateAim() {
-	if (target == noone || !instance_exists(target)) {
+	current_speed = 0;
+
+    if (target == noone || !instance_exists(target)) {
         current_state = PlayerStateFree;
         target = noone;
         return;
     }
-	
-	log("holding_beam", holding_beam);
-	if (!holding_beam) {
-		current_state = PlayerStateFree;
-        target = noone;
-        return;
-	}
-    //--------------------------------------------------
-    // PLAYER LOCKED IN AIM MODE
-    //--------------------------------------------------
-    sprite_index = sPlayer;
-	current_speed = 0;
-	
-	if (aim_buffer_frames > 0) {
-        aim_buffer_frames--;
-    }
 
-    //--------------------------------------------------
-    // TARGET BEHAVIOR
-    //--------------------------------------------------
 	var turn_direction = x - target.x;
     with (target) {
         if (movement_pause_timer <= 0) {
@@ -31,11 +14,7 @@ function PlayerStateAim() {
         }
 		facing = sign(turn_direction);
 		image_xscale = facing;
-		being_targeted = true;
     }
-    //--------------------------------------------------
-    // CURRENT HOVER TARGET
-    //--------------------------------------------------
     var hover_target = collision_point(
         mouse_x,
         mouse_y,
@@ -43,31 +22,32 @@ function PlayerStateAim() {
         true,
         true
     );
-
-    //--------------------------------------------------
-    // DETERMINE IF AIM SHOULD STOP
-    //--------------------------------------------------
     var stop_aiming = false;
-
-    // Mouse left target
-    if (hover_target != target && aim_buffer_frames == 0) {
+    if (hover_target != target) {
         stop_aiming = true;
     }
 
-    //--------------------------------------------------
-    // EXIT AIM STATE
-    //--------------------------------------------------
-    if (stop_aiming) {
+    // create beam ONCE
+    if (!instance_exists(active_beam)) {
+        active_beam = instance_create_layer(x, y, "FX", oBeam);
+        active_beam.target = target;
+        active_beam.owner = id;
+    }
+
+    // update beam target continuously (important)
+    active_beam.target = target;
+	
+	if (holding_beam && scr_beam_has_reached_target(active_beam)) {
+		target.being_targeted = true
+	}
+
+    // cancel condition
+    if (!holding_beam || stop_aiming) {
+		target.being_targeted = false
+        if (instance_exists(active_beam)) instance_destroy(active_beam);
+        active_beam = noone;
         current_state = PlayerStateFree;
-        if (target != noone && instance_exists(target)) {
-            with (target) {
-                being_targeted = false;
-                movement_pause_timer = 0;
-            }
-        }
         target = noone;
-        holding_beam = false;
         return;
     }
-    return;
 }
