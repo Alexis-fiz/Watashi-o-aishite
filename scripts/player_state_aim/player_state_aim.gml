@@ -1,4 +1,4 @@
-function playerStateAim() {
+function PlayerStateAim() {
 	if (target == noone || !instance_exists(target)) {
         current_state = PlayerStateFree;
         target = noone;
@@ -30,7 +30,7 @@ function playerStateAim() {
             movement_pause_timer = 50;
         }
 		facing = sign(turn_direction);
-		image_xscale = target.facing;
+		image_xscale = facing;
 		being_targeted = true;
     }
     //--------------------------------------------------

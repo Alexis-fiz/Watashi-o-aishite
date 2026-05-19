@@ -25,10 +25,5 @@ progress = scr_beam_progress(self);
 
 if (scr_beam_has_reached_target(self)) {
     progress = 1;
-
-    // 💥 ONLY NOW APPLY GAMEPLAY EFFECT
-    with (target) {
-        being_targeted = true;
-    }
 }
 

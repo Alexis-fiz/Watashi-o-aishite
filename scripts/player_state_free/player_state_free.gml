@@ -3,7 +3,6 @@ function PlayerStateFree() {
 	var going_right = keyboard_check(ord("D")) || keyboard_check(vk_right);
 	var is_sprinting = keyboard_check(vk_shift);
 
-	holding_beam = mouse_check_button(mb_left);
 	
 	var base_speed = move_speed_run;
     var move_dir = 0;
@@ -54,12 +53,18 @@ function PlayerStateFree() {
 	}
 
 	if (hover_target != noone && holding_beam) {
-		var beam = instance_create_layer(x, y, "FX", oBeam);
-        beam.target = hover_target;
-        beam.owner = oPlayer;
-	    target = hover_target;
-		if (scr_beam_has_reached_target(beam)) {
-			current_state = playerStateAim;
-		}
-	}
+        if (!instance_exists(active_beam)) {
+            active_beam = instance_create_layer(x, y, "FX", oBeam);
+            active_beam.target = hover_target;
+            active_beam.owner = id;
+        }
+        if (instance_exists(active_beam)) {
+            if (scr_beam_has_reached_target(active_beam)) {
+                target = hover_target;
+                current_state = PlayerStateAim;
+                current_speed = 0;
+                return;
+            }
+        }
+    }
 }

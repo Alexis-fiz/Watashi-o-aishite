@@ -1,5 +1,11 @@
+holding_beam = mouse_check_button(mb_left);
+
 // Execute the current state
 current_state();
+if (current_state != PlayerStateFree) {
+	log(current_state);
+}
+
 
 for (var i = 0; i < array_length(followers); i++) {
     var f = followers[i];

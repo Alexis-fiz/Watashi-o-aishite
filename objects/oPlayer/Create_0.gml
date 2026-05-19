@@ -14,7 +14,7 @@ aim_buffer_frames = 0; // Buffer to prevent flickering between free and aim stat
 aim_lock_timer = 0;
 
 current_state = PlayerStateFree;
-
+active_beam = noone;
 
 scr_set_lane(PLAYER_INDEX, PLAYER_SPACING); 
 depth = -y;
