@@ -1,53 +1,38 @@
 function playerStateAim() {
-
+	if (target == noone || !instance_exists(target)) {
+        current_state = PlayerStateFree;
+        target = noone;
+        return;
+    }
+	
+	log("holding_beam", holding_beam);
+	if (!holding_beam) {
+		current_state = PlayerStateFree;
+        target = noone;
+        return;
+	}
     //--------------------------------------------------
     // PLAYER LOCKED IN AIM MODE
     //--------------------------------------------------
     sprite_index = sPlayer;
-
-    //--------------------------------------------------
-    // VALID TARGET CHECK
-    //--------------------------------------------------
-    if (target == noone || !instance_exists(target)) {
-        current_state = PlayerStateFree;
-        target = noone;
-        return;
+	current_speed = 0;
+	
+	if (aim_buffer_frames > 0) {
+        aim_buffer_frames--;
     }
 
     //--------------------------------------------------
     // TARGET BEHAVIOR
     //--------------------------------------------------
+	var turn_direction = x - target.x;
     with (target) {
         if (movement_pause_timer <= 0) {
             movement_pause_timer = 50;
         }
-        being_targeted = true;
+		facing = sign(turn_direction);
+		image_xscale = target.facing;
+		being_targeted = true;
     }
-
-    //--------------------------------------------------
-    // TARGET LOOKS AT PLAYER
-    //--------------------------------------------------
-    var turn_direction = x - target.x;
-
-    if (turn_direction != 0) {
-        target.facing = sign(turn_direction);
-    }
-
-    target.image_xscale = target.facing;
-
-    //--------------------------------------------------
-    // HOLDING BEAM
-    //--------------------------------------------------
-    holding_beam = mouse_check_button(mb_left);
-
-
-    //--------------------------------------------------
-    // AIM BUFFER TIMER
-    //--------------------------------------------------
-    if (aim_buffer_frames > 0) {
-        aim_buffer_frames--;
-    }
-
     //--------------------------------------------------
     // CURRENT HOVER TARGET
     //--------------------------------------------------
@@ -63,11 +48,6 @@ function playerStateAim() {
     // DETERMINE IF AIM SHOULD STOP
     //--------------------------------------------------
     var stop_aiming = false;
-
-    // Released mouse button
-    if (!mouse_check_button(mb_left)) {
-        stop_aiming = true;
-    }
 
     // Mouse left target
     if (hover_target != target && aim_buffer_frames == 0) {

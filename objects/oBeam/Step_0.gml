@@ -8,16 +8,22 @@ if (!instance_exists(owner)) {
     exit;
 }
 
+// Destroy beam if player releases the button
+if (!owner.holding_beam) {
+    instance_destroy();
+    exit;
+}
+
 // sync start (eyes position)
 var eye_y = owner.y - 224;
 
 var left_eye_x  = owner.x - 10;
 var right_eye_x = owner.x + 10;
 
-// 0 → 1 over 1 second
-progress += 1 / travel_time;
+time_accumulated += delta_time / 1000;
+progress = scr_beam_progress(self);
 
-if (progress >= 1) {
+if (scr_beam_has_reached_target(self)) {
     progress = 1;
 
     // 💥 ONLY NOW APPLY GAMEPLAY EFFECT

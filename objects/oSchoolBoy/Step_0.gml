@@ -89,10 +89,9 @@ if (being_targeted) {
     }
 }
 
-//==================================================
-// HARD RESET (IMPORTANT FIX)
-//==================================================
 if (!being_targeted || !beam_active) {
+	sprite_index = sSchoolBoy;
+	love_progress -= 5;
     for (var i = 0; i < array_length(alerted_girls); i++) {
         var girl = alerted_girls[i];
 

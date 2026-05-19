@@ -1,8 +1,10 @@
-home_x = x;
+
 wander_radius = 240;
 move_speed = 1;
 moving = true;
+
 target_x = x;
+home_x = x;
 
 wait_timer = irandom_range(60, 100);
 wait_min = 20;
