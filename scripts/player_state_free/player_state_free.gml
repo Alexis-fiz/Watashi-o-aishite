@@ -11,10 +11,10 @@ function PlayerStateFree() {
 
     var target_speed = (move_dir != 0) ? base_speed : 0;
 
-    current_speed = lerp(current_speed, target_speed, accel);
+    move_speed = lerp(move_speed, target_speed, accel);
 
-    if (!place_meeting(x + move_dir * current_speed, y, oWall)) {
-        x += move_dir * current_speed;
+    if (!place_meeting(x + move_dir * move_speed, y, oWall)) {
+        x += move_dir * move_speed;
     }
 
     facing = move_dir != 0 ? move_dir : facing;

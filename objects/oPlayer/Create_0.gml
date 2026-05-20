@@ -1,6 +1,6 @@
 move_speed_walk = 1.5;
 move_speed_run  = 4;
-current_speed   = 0;
+move_speed   = 0;
 accel = 0.15;
 
 screen_center_x = display_get_width() * 0.5;

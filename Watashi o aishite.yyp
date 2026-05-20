@@ -49,6 +49,7 @@
     {"id":{"name":"oSerializable","path":"objects/oSerializable/oSerializable.yy",},},
     {"id":{"name":"oTransition","path":"objects/oTransition/oTransition.yy",},},
     {"id":{"name":"oWall","path":"objects/oWall/oWall.yy",},},
+    {"id":{"name":"rm_init","path":"rooms/rm_init/rm_init.yy",},},
     {"id":{"name":"rm_minigame","path":"rooms/rm_minigame/rm_minigame.yy",},},
     {"id":{"name":"room_floor1","path":"rooms/room_floor1/room_floor1.yy",},},
     {"id":{"name":"room_floor2","path":"rooms/room_floor2/room_floor2.yy",},},
@@ -72,6 +73,7 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"rm_init","path":"rooms/rm_init/rm_init.yy",},},
     {"roomId":{"name":"room_floor1","path":"rooms/room_floor1/room_floor1.yy",},},
     {"roomId":{"name":"room_floor2","path":"rooms/room_floor2/room_floor2.yy",},},
     {"roomId":{"name":"rm_minigame","path":"rooms/rm_minigame/rm_minigame.yy",},},

@@ -4,7 +4,8 @@ holding_beam = mouse_check_button(mb_left);
 current_state();
 
 if (keyboard_check_pressed(vk_space)) {
-    oEncounterController.SaveWorldState();
+    oEncounterController.saveWorldState();
+	log(oEncounterController.world_snapshot);
     room_goto(rm_minigame);
 }
 

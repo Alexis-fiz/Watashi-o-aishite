@@ -1,5 +1,5 @@
 function PlayerStateAim() {
-	current_speed = 0;
+	move_speed = 0;
 
     if (target == noone || !instance_exists(target)) {
         current_state = PlayerStateFree;

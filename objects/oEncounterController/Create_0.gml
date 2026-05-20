@@ -17,6 +17,15 @@ return_room = -1;
 
 is_restoring = false;
 
+function saveWorldState() {
+    world_snapshot = [];
+	return_room = room;
+    with (oSerializable) {
+        var data = serialize();
+        array_push(oEncounterController.world_snapshot, data);
+    }
+}
+
 function BeginEncounter(_target, _minigame_id)
 {
     if (state != EncounterState.IDLE)
