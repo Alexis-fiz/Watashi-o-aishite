@@ -17,6 +17,11 @@ global.targetY = -1;
 global.targetDirection = 0;
 
 
+global.minigames = {
+    trace: undefined  
+};
+
+
 // Start from bottom
 var current_y = room_height;
 

@@ -13,7 +13,10 @@
     "name":"Boys",
     "path":"folders/objects/NPC/Boys.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oSerializable",
+    "path":"objects/oSerializable/oSerializable.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

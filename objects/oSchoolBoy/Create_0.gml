@@ -25,3 +25,20 @@ image_xscale = 1;
 
 scr_set_lane(0, LANE_SPACING);
 depth = -y;
+
+function boy_serialize() {
+    return {
+        object : object_index,
+        x : x,
+        y : y,
+    };
+}
+
+function boy_deserialize(_data) {
+    x = _data.x;
+    y = _data.y;
+}
+
+
+serialize = boy_serialize;
+deSerialize = boy_deserialize;

@@ -16,3 +16,26 @@ active_beam = noone;
 
 scr_set_lane(PLAYER_INDEX, PLAYER_SPACING); 
 depth = -y;
+
+
+function player_serialize() {
+    return {
+        object : object_index,
+        x : x,
+        y : y,
+        move_speed : move_speed,
+        facing : facing,
+		followers: followers
+    };
+}
+
+function player_deserialize(_data) {
+    x = _data.x;
+    y = _data.y;
+    move_speed = _data.move_speed;
+    facing = _data.facing;
+    followers = followers
+}
+
+serialize = player_serialize;
+deSerialize = player_deserialize;

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"encounter_utils",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"encounter_utils",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

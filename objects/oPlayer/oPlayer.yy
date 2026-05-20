@@ -13,7 +13,10 @@
     "name":"Player",
     "path":"folders/objects/Player.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oSerializable",
+    "path":"objects/oSerializable/oSerializable.yy",
+  },
   "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
