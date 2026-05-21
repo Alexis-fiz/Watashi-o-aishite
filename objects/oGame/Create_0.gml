@@ -10,16 +10,21 @@ global.Resolution = {
     scale : 1
 };
 
-// Room transition data
-global.targerRoom = -1;
-global.targetX = -1;
-global.targetY = -1;
-global.targetDirection = 0;
-
-
 global.minigames = {
     trace: undefined  
 };
+
+global.current_floor_id = "school_floor1";
+
+global.floor_defs = {};
+global.floor_runtime = {};
+
+// Room transition data
+global.targetRoom = -1;
+global.player_snapshot = undefined;
+
+initializeFloors();
+initializeRuntimeState();
 
 
 // Start from bottom

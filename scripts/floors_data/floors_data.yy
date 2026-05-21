@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"floors_data",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"floors_data",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

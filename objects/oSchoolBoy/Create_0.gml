@@ -1,3 +1,4 @@
+guid = ""
 
 wander_radius = 240;
 move_speed = 1;
@@ -39,6 +40,13 @@ function boy_deserialize(_data) {
     y = _data.y;
 }
 
+function captureBoy() {
+    var runtime =
+        global.floor_runtime[$ global.current_floor_id];
+    array_push(runtime.removed, guid);
+    instance_destroy();
+}
+
 
 serialize = boy_serialize;
-deSerialize = boy_deserialize;
+deserialize = boy_deserialize;

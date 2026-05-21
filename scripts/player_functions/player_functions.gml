@@ -1,12 +1,9 @@
-function playerTransitionToRoom(_type, _targetRoom, _targetX, _targetY) {
-	if (!instance_exists(oTransition)) {
-		global.targerRoom = _targetRoom;
-		global.targetX = _targetX;
-		global.targetY = _targetY;
-		global.targetDirection = oPlayer.direction;
-		with (oPlayer) state = PlayerStateFree;
-		roomTransition(_type);
-	}
+function playerTransitionToRoom(_type, _targetRoom) {
+    if (!instance_exists(oTransition))     {
+        global.targetRoom = _targetRoom;
+        global.player_snapshot = oPlayer.serialize();
+        roomTransition(_type);
+    }
 }
 
  function roomTransition(_type){

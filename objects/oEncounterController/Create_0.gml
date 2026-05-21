@@ -17,6 +17,11 @@ return_room = -1;
 
 is_restoring = false;
 
+function goToMinigameRoom() {
+    saveWorldState();
+    room_goto(rm_minigame);
+}
+
 function saveWorldState() {
     world_snapshot = [];
 	return_room = room;
@@ -26,8 +31,22 @@ function saveWorldState() {
     }
 }
 
-function BeginEncounter(_target, _minigame_id)
-{
+function restoreWorldState() {
+    var len = array_length(world_snapshot);
+    for (var i = 0; i < len; i++) {
+        var data = world_snapshot[i];
+        var inst = instance_create_layer(
+            data.x,
+            data.y,
+            "Instances",
+            data.object
+        );
+        inst.deserialize(data);
+    }
+}
+
+/*
+function beginEncounter(_target, _minigame_id) {
     if (state != EncounterState.IDLE)
         return;
     current_encounter = {

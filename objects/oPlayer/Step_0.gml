@@ -1,13 +1,8 @@
+
 holding_beam = mouse_check_button(mb_left);
 
 // Execute the current state
 current_state();
-
-if (keyboard_check_pressed(vk_space)) {
-    oEncounterController.saveWorldState();
-	log(oEncounterController.world_snapshot);
-    room_goto(rm_minigame);
-}
 
 for (var i = 0; i < array_length(followers); i++) {
     var f = followers[i];

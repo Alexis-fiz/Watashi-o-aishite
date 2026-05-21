@@ -1,1 +1,1 @@
-room_goto(room_floor1)
+room_goto(rm_school_floor1)

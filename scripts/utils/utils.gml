@@ -27,3 +27,25 @@ function log() {
 	}
 	show_debug_message(str);
 }
+
+function wait(_seconds, _callback = undefined) {
+    var _timer = {
+        time: 0,
+        duration: _seconds,
+        callback: _callback,
+        is_finished: false,
+        update: function() {
+            if (is_finished) return true; 
+            time += delta_time / 1000000;
+            if (time >= duration) {
+                is_finished = true;
+                if (is_callable(callback)) {
+                    callback();
+                }
+                return true;
+            }
+            return false;
+        }
+    };
+    return _timer; 
+}

@@ -1,3 +1,7 @@
+if (!instance_exists(oPlayer)) {
+    return;
+}
+
 if (!visible) {
     visible = is_player_near(x, y, show_radius);
 } else {
@@ -26,12 +30,6 @@ if (is_hovered) {
     image_speed = 1;
 }
 
-// Click behavior
 if (is_hovered && mouse_check_button_pressed(mb_left)) {
-
-    show_debug_message("Button clicked!");
-	playerTransitionToRoom(TRANS_TYPE.SLIDE, room_floor2, 10, 10)
-    // Your logic here
-    // Example:
-    // room_goto(rm_floor2);
+	playerTransitionToRoom(TRANS_TYPE.SLIDE, rm_school_floor2)
 }

@@ -38,4 +38,4 @@ function player_deserialize(_data) {
 }
 
 serialize = player_serialize;
-deSerialize = player_deserialize;
+deserialize = player_deserialize;
