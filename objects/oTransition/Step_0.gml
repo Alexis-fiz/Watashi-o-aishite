@@ -1,7 +1,7 @@
 if (leading == OUT) {
 	percent = min(1, percent + TRANSITION_SPEED);
 	if (percent >= 1) { 
-		room_goto(global.targerRoom);
+		room_goto(global.targetRoom);
 		leading = IN;
 	}
 } else {
@@ -10,4 +10,3 @@ if (leading == OUT) {
 		instance_destroy();
 	}
 }
-

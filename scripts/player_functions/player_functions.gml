@@ -2,11 +2,11 @@ function playerTransitionToRoom(_type, _targetRoom) {
     if (!instance_exists(oTransition))     {
         global.targetRoom = _targetRoom;
         global.player_snapshot = oPlayer.serialize();
-        roomTransition(_type);
+        startTransition(_type);
     }
 }
 
- function roomTransition(_type){
+ function startTransition(_type){
 	if (!instance_exists(oTransition)) {
 		with (instance_create_depth(0, 0, -9999, oTransition)) {
 			type = _type;

@@ -17,6 +17,31 @@ function scr_beam_has_reached_target(_beam) {
     return scr_beam_progress(_beam) >= 1;
 }
 
+function scr_set_internal_resolution(_w, _h) {
+    global.Resolution.internal_width  = _w;
+    global.Resolution.internal_height = _h;
+    var cam = view_camera[0];
+
+    // Camera renders internally at this size
+    camera_set_view_size(cam, _w, _h);
+
+    // Viewport remains fixed to window size
+    view_set_wport(0, global.Resolution.window_width);
+    view_set_hport(0, global.Resolution.window_height);
+
+    // GUI always stays full resolution
+    display_set_gui_size(
+        global.Resolution.window_width,
+        global.Resolution.window_height
+    );
+
+    // Integer scaling factor
+    global.Resolution.scale =
+        global.Resolution.window_width div _w;
+
+    // Resize application surface
+    surface_resize(application_surface, _w, _h);
+}
 function log() {
 	var date = date_current_datetime();
 	var time = string(date_get_hour(date)) + ":" + string(date_get_minute(date)) + ":" + string(current_time);
