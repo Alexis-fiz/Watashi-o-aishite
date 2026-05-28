@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"encounter_registry",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"encounter_registry",
+  "parent":{
+    "name":"minigames",
+    "path":"folders/minigames.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

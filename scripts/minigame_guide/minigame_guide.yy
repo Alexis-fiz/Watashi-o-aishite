@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"minigame_guide",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"minigame_guide",
+  "parent":{
+    "name":"minigames",
+    "path":"folders/minigames.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

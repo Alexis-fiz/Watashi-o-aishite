@@ -68,6 +68,7 @@ global.player_snapshot = undefined;
 
 initializeFloors();
 initializeRuntimeState();
+initGlobalEncounters();
 
 // Start from bottom
 var current_y = room_height;

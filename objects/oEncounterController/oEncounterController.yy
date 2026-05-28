@@ -8,8 +8,8 @@
   "name":"oEncounterController",
   "overriddenProperties":[],
   "parent":{
-    "name":"Managers",
-    "path":"folders/objects/Managers.yy",
+    "name":"minigames",
+    "path":"folders/minigames.yy",
   },
   "parentObjectId":null,
   "persistent":true,
