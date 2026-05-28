@@ -18,3 +18,6 @@ for (var i = 0; i < array_length(followers); i++) {
     followers[i] = f;
 }
 
+if (keyboard_check_pressed(vk_f1)) {
+    triggerEncounter("baseball");
+}

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"encounter_utils",
   "parent":{
-    "name":"scripts",
-    "path":"folders/scripts.yy",
+    "name":"minigames",
+    "path":"folders/minigames.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
