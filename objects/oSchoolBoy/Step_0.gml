@@ -35,6 +35,13 @@ var beam_active =
     && oPlayer.holding_beam;
 
 //==================================================
+// CONTEST TIMER
+//==================================================
+if (contest_active) {
+    scr_capture_manager_update(id);
+}
+
+//==================================================
 // TARGETED / LOVE SYSTEM
 //==================================================
 if (being_targeted) {
@@ -83,7 +90,6 @@ if (being_targeted) {
             join_timer -= 1;
             if (join_timer <= 0 && array_length(alerted_girls) > 0) {
                 girl_joining = true;
-                being_targeted = false;
                 for (var i = 0; i < array_length(alerted_girls); i++) {
                     var girl = alerted_girls[i];
                     if (instance_exists(girl)) {
@@ -109,7 +115,7 @@ if (being_targeted) {
     }
 }
 
-if ((!being_targeted && !girl_joining) || !beam_active) {
+if (!being_targeted && !girl_joining && !contest_active) {
 	sprite_index = sSchoolBoy;
     being_targeted = false;
     girl_joining = false;
@@ -126,24 +132,8 @@ if ((!being_targeted && !girl_joining) || !beam_active) {
 }
 
 //==================================================
-// CAPTURED
+// CAPTURED (Happy Path)
 //==================================================
 if (captured) {
-    scr_set_lane(PLAYER_INDEX, LANE_SPACING);
-    var follower = {
-        sprite: sSchoolBoy,
-        x: x,
-        y: y,
-        hover_offset: random(1000)
-    };
-    array_push(oPlayer.followers, follower);
-
-    // cleanup girls
-    for (var i = 0; i < array_length(alerted_girls); i++) {
-        var girl = alerted_girls[i];
-        if (instance_exists(girl)) {
-            scr_alert_manager_clear_alert(girl);
-        }
-    }
-    instance_destroy();
+    scr_capture_manager_trigger_encounter(id);
 }

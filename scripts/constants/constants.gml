@@ -13,6 +13,15 @@
 #macro IN 1
 
 
+// Capture / Accumulation
+#macro LOVE_REQUIRED_DEFAULT 180
+
+// Contest / Click-Spam
+#macro CONTEST_CLICK_DAMAGE  5
+#macro CONTEST_REQUIRED      60
+#macro CONTEST_TIME_LIMIT    180  // kept for init compat; logic now uses drain
+#macro CONTEST_DRAIN_RATE    0.5  // progress lost per step; tune to adjust difficulty
+
 enum TRANS_TYPE {
 	SLIDE,
 	FADE,

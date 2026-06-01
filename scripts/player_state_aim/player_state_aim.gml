@@ -1,6 +1,6 @@
 function PlayerStateAim() {
-	move_speed = 0;
-	sprite_index = sAiming;
+    move_speed = 0;
+    sprite_index = sAiming;
 
     if (target == noone || !instance_exists(target)) {
         current_state = PlayerStateFree;
@@ -8,43 +8,41 @@ function PlayerStateAim() {
         return;
     }
 
-	var turn_direction = x - target.x;
+    var turn_direction = x - target.x;
     with (target) {
         if (movement_pause_timer <= 0) {
             movement_pause_timer = 50;
         }
-		facing = sign(turn_direction);
-		image_xscale = facing;
-    }
-    var hover_target = collision_point(
-        mouse_x,
-        mouse_y,
-        oSchoolBoy,
-        true,
-        true
-    );
-    var stop_aiming = false;
-    if (hover_target != target) {
-        stop_aiming = true;
+        facing = sign(turn_direction);
+        image_xscale = facing;
     }
 
-    // create beam ONCE
+    var stop_aiming = collision_point(mouse_x, mouse_y, oSchoolBoy, true, true) != target;
+
+    // Create beam ONCE
     if (!instance_exists(active_beam)) {
         active_beam = instance_create_layer(x, y, "FX", oBeam);
         active_beam.target = target;
         active_beam.owner = id;
     }
-
-    // update beam target continuously (important)
     active_beam.target = target;
-	
-	if (holding_beam && scr_beam_has_reached_target(active_beam)) {
-		target.being_targeted = true
-	}
 
-    // cancel condition
+    if (holding_beam && scr_beam_has_reached_target(active_beam)) {
+        target.being_targeted = true;
+
+        // Poll: girls have joined — hand off to PlayerStateContest
+        if (target.girl_joining) {
+            scr_capture_manager_start_contest(target);
+            target.being_targeted = false;
+            // beam stays alive — PlayerStateContest maintains holding_beam = true
+            current_state = PlayerStateContest;
+            return;
+        }
+    }
+
+    // Cancel: mouse left target or beam released
     if (!holding_beam || stop_aiming) {
-		target.being_targeted = false
+        target.being_targeted = false;
         if (instance_exists(active_beam)) instance_destroy(active_beam);
         active_beam = noone;
         current_state = PlayerStateFree;

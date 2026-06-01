@@ -34,6 +34,22 @@ if (!alerted && alert_recover_timer <= 0) {
 scr_alert_manager_update(id);
 
 //==================================================
+// GIRL BEAM
+//==================================================
+if (joined && alert_target != noone && instance_exists(alert_target)) {
+    if (!instance_exists(girl_beam)) {
+        girl_beam = instance_create_layer(x, y, "FX", oGirlBeam);
+        girl_beam.target = alert_target;
+        girl_beam.owner  = id;
+    }
+} else {
+    if (instance_exists(girl_beam)) {
+        instance_destroy(girl_beam);
+    }
+    girl_beam = noone;
+}
+
+//==================================================
 // CLAMP
 //==================================================
 x = clamp(x, home_x - wander_radius, home_x + wander_radius);

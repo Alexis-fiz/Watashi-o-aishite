@@ -15,6 +15,7 @@ current_encounter_id = undefined;
 world_snapshot = [];
 return_room = -1;
 last_result = undefined;
+pending_follower = undefined;
 
 is_restoring = false;
 
@@ -76,15 +77,30 @@ function restoreWorldState() {
 function returnFromMinigame(_result) {
     last_result = _result;
     state = EncounterState.TRANSITION_IN;
-    
+
     show_debug_message("[ENCOUNTER] Minigame completed! Result: " + string(_result.success));
     show_debug_message("[ENCOUNTER] Returning to room: " + string(return_room));
-    
+
     // Destroy minigame host and any remaining minigame instances
     with (oMinigameHost) instance_destroy();
-    
+
     global.targetRoom = return_room;
     global.scene_mode = "overworld";
     restoreWorldState();
+
+    if (!is_undefined(pending_follower)) {
+        if (_result.success) {
+            // Boy captured — add him as a follower on the restored player.
+            if (instance_exists(oPlayer)) {
+                array_push(oPlayer.followers, pending_follower);
+            }
+        } else {
+            // Minigame failed — re-spawn the boy with fresh state so the player can try again.
+            // Create_0 initialises love_progress = 0 automatically.
+            instance_create_layer(pending_follower.x, pending_follower.y, "Instances", oSchoolBoy);
+        }
+        pending_follower = undefined;
+    }
+
     startTransition(TRANS_TYPE.SLIDE);
 }

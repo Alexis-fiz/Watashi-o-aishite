@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"player_state_contest",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"player_state_contest",
+  "parent":{
+    "name":"states",
+    "path":"folders/objects/Player/states.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

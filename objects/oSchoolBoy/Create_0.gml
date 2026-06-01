@@ -54,3 +54,5 @@ function captureBoy() {
 
 serialize = boy_serialize;
 deserialize = boy_deserialize;
+
+scr_capture_manager_init(id);

@@ -22,5 +22,7 @@ image_xscale = 1;
 scr_set_lane(1, LANE_SPACING);
 depth = -y;
 
+girl_beam = noone;
+
 // initialize alert manager fields
 scr_alert_manager_init(id);
