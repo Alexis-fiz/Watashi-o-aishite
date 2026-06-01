@@ -10,6 +10,8 @@ move_speed = 1.5;
 
 alerted = false;
 alert_target = noone;
+alert_join_timer = -1;
+joined = false;
 
 // NEW: recovery system
 alert_recover_timer = 0;
@@ -19,3 +21,6 @@ image_xscale = 1;
 
 scr_set_lane(1, LANE_SPACING);
 depth = -y;
+
+// initialize alert manager fields
+scr_alert_manager_init(id);

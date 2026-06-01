@@ -18,7 +18,7 @@ draw_circle(target_x, y, 3, false);
 draw_set_color(c_green);
 draw_line(x, y, target_x, y);
 
-if (alerted) {
+if (joined) {
 	image_blend = c_red;
 } else {
 	image_blend = c_white;

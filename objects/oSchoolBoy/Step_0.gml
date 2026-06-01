@@ -45,6 +45,8 @@ if (being_targeted) {
         if (!alert_nearby) {
             alert_nearby = true;
             alerted_girls = [];
+            join_timer = join_delay;
+            girl_joining = false;
             var cam = view_camera[0];
             var vx = camera_get_view_x(cam);
             var vy = camera_get_view_y(cam);
@@ -71,33 +73,52 @@ if (being_targeted) {
         for (var i = 0; i < array_length(alerted_girls); i++) {
             var girl = alerted_girls[i];
             if (instance_exists(girl)) {
-                girl.alerted = true;
-                girl.alert_target = id;
-				girl.alert_recover_timer = 60;
+                scr_alert_manager_set_alert(girl, id, join_delay, 60);
+            }
+        }
+        //--------------------------------------------------
+        // GIRL JOIN DELAY
+        //--------------------------------------------------
+        if (alert_nearby && !girl_joining) {
+            join_timer -= 1;
+            if (join_timer <= 0 && array_length(alerted_girls) > 0) {
+                girl_joining = true;
+                being_targeted = false;
+                for (var i = 0; i < array_length(alerted_girls); i++) {
+                    var girl = alerted_girls[i];
+                    if (instance_exists(girl)) {
+                        scr_alert_manager_set_alert(girl, id, 0, 60);
+                    }
+                }
             }
         }
         //--------------------------------------------------
         // LOVE BUILDUP
         //--------------------------------------------------
-        sprite_index = sBoyHit;
-        love_progress += 1;
-        if (love_progress >= love_required) {
-            love_progress = love_required;
-            captured = true;
-            being_targeted = false;
+        if (!girl_joining) {
+            sprite_index = sBoyHit;
+            love_progress += 1;
+            if (love_progress >= love_required) {
+                love_progress = love_required;
+                captured = true;
+                being_targeted = false;
+            }
+        } else {
+            sprite_index = sSchoolBoy;
         }
     }
 }
 
-if (!being_targeted || !beam_active) {
+if ((!being_targeted && !girl_joining) || !beam_active) {
 	sprite_index = sSchoolBoy;
     being_targeted = false;
+    girl_joining = false;
+    join_timer = -1;
     for (var i = 0; i < array_length(alerted_girls); i++) {
         var girl = alerted_girls[i];
 
         if (instance_exists(girl)) {
-            girl.alerted = false;
-            girl.alert_target = noone;
+            scr_alert_manager_clear_alert(girl);
         }
     }
     alerted_girls = [];
@@ -121,8 +142,7 @@ if (captured) {
     for (var i = 0; i < array_length(alerted_girls); i++) {
         var girl = alerted_girls[i];
         if (instance_exists(girl)) {
-            girl.alerted = false;
-            girl.alert_target = noone;
+            scr_alert_manager_clear_alert(girl);
         }
     }
     instance_destroy();

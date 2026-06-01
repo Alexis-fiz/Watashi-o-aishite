@@ -1,4 +1,4 @@
-start_x = x;
+alerstart_x = x;
 start_y = y;
 
 progress = 0;

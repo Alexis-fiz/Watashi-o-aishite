@@ -16,6 +16,10 @@ love_required = 100;
 being_targeted = false;
 captured = false;
 
+girl_joining = false;
+join_timer = -1;
+join_delay = 90;
+
 alert_nearby = false;
 alerted_girls = [];
 

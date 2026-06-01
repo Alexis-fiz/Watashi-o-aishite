@@ -30,17 +30,8 @@ if (!alerted && alert_recover_timer <= 0) {
 //==================================================
 // ALERT BEHAVIOR (FREEZE MOVEMENT)
 //==================================================
-if (alerted) {
-    if (instance_exists(alert_target)) {
-        var dir = sign(alert_target.x - x);
-        if (dir != 0) {
-            facing = dir;
-            image_xscale = dir;
-        }
-    }
-} else {
-    image_xscale = facing;
-}
+// Delegate alert/join/recovery behavior to centralized manager
+scr_alert_manager_update(id);
 
 //==================================================
 // CLAMP

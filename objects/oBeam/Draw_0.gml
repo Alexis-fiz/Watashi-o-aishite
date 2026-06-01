@@ -11,16 +11,16 @@ if (!instance_exists(owner)) {
 //==================================================
 // TARGET POSITION
 //==================================================
-var ex = target.x;
-var ey = target.y - 224;
+var ex = target.x - 20;
+var ey = target.y - 234;
 
 //==================================================
 // EYE POSITIONS
 //==================================================
-var eye_y = owner.y - 224;
+var eye_y = owner.y - 235;
 
-var left_eye_x  = owner.x - 10;
-var right_eye_x = owner.x + 10;
+var left_eye_x  = owner.x - 3;
+var right_eye_x = owner.x + 15;
 
 //==================================================
 // LEFT EYE DIRECTION

@@ -1,5 +1,6 @@
 function PlayerStateAim() {
 	move_speed = 0;
+	sprite_index = sAiming;
 
     if (target == noone || !instance_exists(target)) {
         current_state = PlayerStateFree;
