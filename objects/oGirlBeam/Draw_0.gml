@@ -10,9 +10,9 @@ var ey = target.y - 234;
 //==================================================
 // EYE POSITIONS (girl, slightly lower than player)
 //==================================================
-var eye_y       = owner.y - 180;
-var left_eye_x  = owner.x - 5;
-var right_eye_x = owner.x + 5;
+var eye_y = owner.y - 235;
+var left_eye_x  = owner.x - 18;
+var right_eye_x = owner.x - 18;
 
 //==================================================
 // DIRECTIONS

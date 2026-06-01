@@ -26,6 +26,12 @@ function initializeFloors() {
                     x : 2350,
                     y : 0,
                     object : oSchoolGirl
+                },
+				{
+                    guid : "girl_001",
+                    x : 2450,
+                    y : 0,
+                    object : oSchoolGirl
                 }
             ]
         }

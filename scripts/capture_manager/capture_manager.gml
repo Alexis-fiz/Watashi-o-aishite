@@ -58,11 +58,15 @@ function scr_capture_manager_check_contest_expired(_boy_inst) {
     }
 }
 
-// Drains the progress bar each step — the girl's passive resistance.
+// Drains the progress bar each step — scaled by number of girls fighting back.
+// First girl: 1× drain. Each additional girl: +0.5× drain (diminishing returns).
 function scr_capture_manager_update(_boy_inst) {
     with (_boy_inst) {
         if (contest_active) {
-            contest_progress = max(0, contest_progress - CONTEST_DRAIN_RATE);
+            var girl_count = array_length(alerted_girls);
+            var multiplier = 1 + 0.25 * max(0, girl_count - 1);
+            var drain_amount = CONTEST_DRAIN_RATE * multiplier;
+            contest_progress = max(0, contest_progress - drain_amount);
         }
     }
 }

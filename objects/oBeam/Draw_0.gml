@@ -11,16 +11,20 @@ if (!instance_exists(owner)) {
 //==================================================
 // TARGET POSITION
 //==================================================
-var ex = target.x - 20;
+var _target = oPlayer.facing ? 20: - 20;
+var ex = target.x - _target;
 var ey = target.y - 234;
 
 //==================================================
 // EYE POSITIONS
 //==================================================
 var eye_y = owner.y - 235;
+var _right = oPlayer.facing ? facing_right_left_eye: facing_left_left_eye;
+var _left = oPlayer.facing ? facing_right_right_eye: facing_left_right_eye;
 
-var left_eye_x  = owner.x - 3;
-var right_eye_x = owner.x + 15;
+log(_right,"   ", _left);
+var left_eye_x  = owner.x + _right;
+var right_eye_x = owner.x + _left;
 
 //==================================================
 // LEFT EYE DIRECTION

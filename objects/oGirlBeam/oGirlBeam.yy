@@ -10,8 +10,8 @@
   "name":"oGirlBeam",
   "overriddenProperties":[],
   "parent":{
-    "name":"Player",
-    "path":"folders/objects/Player.yy",
+    "name":"Girls",
+    "path":"folders/objects/NPC/Girls.yy",
   },
   "parentObjectId":null,
   "persistent":false,

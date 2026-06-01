@@ -10,7 +10,6 @@ facing = 1;
 // Targeting
 target = noone;
 followers = [];
-
 current_state = PlayerStateFree;
 active_beam = noone;
 
@@ -34,7 +33,7 @@ function player_deserialize(_data) {
     y = _data.y;
     move_speed = _data.move_speed;
     facing = _data.facing;
-    followers = followers
+    followers = _data.followers
 }
 
 serialize = player_serialize;
