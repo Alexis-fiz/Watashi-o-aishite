@@ -1,7 +1,7 @@
 /// ============================================================
 /// MINIGAME SYSTEM - IMPLEMENTATION GUIDE
 /// ============================================================
-/// 
+///
 /// This file documents the complete WarioWare-style minigame
 /// encounter system architecture for your GameMaker project.
 ///
@@ -12,23 +12,28 @@
 /// 1. TRIGGERING A MINIGAME (From Overworld Code)
 /// ============================================================
 ///
-/// Simplest approach - call from any room/object:
+/// Simplest approach — call from any room/object:
 ///
 ///     triggerEncounter("baseball");
 ///
-/// This automatically:
-/// - Saves world state (all oSerializable objects)
-/// - Transitions to rm_minigame
-/// - Spawns minigame host
-/// - Runs minigame
-/// - Returns to previous room with restored state
+/// To pass context to the minigame, set encounter_context on
+/// oEncounterController BEFORE calling startEncounter().
+/// scr_capture_manager_trigger_encounter does this automatically
+/// (difficulty, boy_guid, boy_sprite). Custom triggers should do:
+///
+///     oEncounterController.encounter_context = {
+///         difficulty: 2,
+///         boy_guid:   _boy.guid,
+///         boy_sprite: _boy.sprite_index
+///     };
+///     oEncounterController.startEncounter("baseball");
 ///
 /// ============================================================
 /// 2. CREATING A NEW MINIGAME
 /// ============================================================
 ///
 /// Step 1: Create object (e.g., oMG_PuzzleGame)
-/// 
+///
 /// Step 2: Implement Create Event with CONTRACT:
 ///
 ///     enum MG_PuzzleState {
@@ -36,72 +41,91 @@
 ///         ACTIVE,
 ///         RESOLVE
 ///     }
-///     
-///     state = MG_PuzzleState.WAIT;
-///     result = undefined;
+///
+///     state        = MG_PuzzleState.WAIT;
+///     result       = undefined;
 ///     encounter_ref = undefined;
-///     
+///     context      = {};          // populated by oMinigameHost
+///     resolve_timer = 0;
+///
 ///     // Minigame-specific variables
 ///     timer = 0;
 ///     score = 0;
-///     
+///
 ///     // REQUIRED callback function
 ///     function endGame(_success) {
-///         state = MG_PuzzleState.RESOLVE;
+///         if (is_undefined(encounter_ref)) return;
 ///         result = { success: _success, score: score };
-///         
-///         call_later(0.1, time_source_units_seconds, function() {
-///             if (is_undefined(encounter_ref)) return;
-///             encounter_ref.returnFromMinigame(result);
-///         });
+///         result_text = _success ? "SUCCESS!" : "MISS!";
+///         state = MG_PuzzleState.RESOLVE;
+///         resolve_timer = 0;
 ///     }
 ///
 /// Step 3: Implement Step Event
 ///     - Handle input
 ///     - Update game state
 ///     - Call endGame(true/false) when done
+///     - Handle RESOLVE state with frame-counted return:
+///
+///     // At the top of Step, before other states:
+///     if (state == MG_PuzzleState.RESOLVE) {
+///         resolve_timer++;
+///         if (resolve_timer >= MINIGAME_RESOLVE_FRAMES) {
+///             encounter_ref.returnFromMinigame(result);
+///             instance_destroy();
+///         }
+///         exit;
+///     }
 ///
 /// Step 4: Implement Draw Event (Draw_64 for GUI)
 ///     - Draw minigame UI
 ///     - Use room_width/room_height (640x360 in rm_minigame)
+///     - Wrap pure debug text in if (global.debug_mode)
+///     - TIME display and result text are always drawn (gameplay UI)
 ///
 /// Step 5: Register in encounter_registry:
 ///
 ///     global.encounter_registry.puzzle_game = {
 ///         obj: oMG_PuzzleGame,
-///         duration: 300,  // Frames @ 60fps
-///         difficulty: 2,  // 1-3 scale
+///         duration: 300,  // Frames @ 60fps — used by watchdog
+///         difficulty: 2,  // 1-3 scale (default; caller can override via context)
 ///         tags: ["puzzle", "timed"],
-///         name: "Puzzle Master"  // Display name
+///         name: "Puzzle Master"
 ///     };
 ///
 /// ============================================================
 /// 3. MINIGAME CONTRACT (REQUIRED)
 /// ============================================================
 ///
-/// Every minigame MUST have:
+/// Every minigame MUST have these variables:
 ///
-/// Variables:
-/// - state        : Enum-based state machine
-/// - result       : Object with game result data
-/// - encounter_ref: Reference to EncounterController
+/// - state        : Enum-based state machine (must include RESOLVE)
+/// - result       : Struct with game result data
+/// - encounter_ref: Reference to EncounterController (set by host)
+/// - context      : Read-only struct from overworld (set by host)
+/// - resolve_timer: Frame counter for result display phase
+///
+/// Context fields (read these, never write them):
+/// - context.difficulty  : 1-3 difficulty from registry (or caller override)
+/// - context.boy_guid    : guid of the captured boy
+/// - context.boy_sprite  : sprite_index of the captured boy
 ///
 /// Function:
-/// - endGame(_success) : Call when minigame completes
-///   - Takes: _success (bool) or (struct with success bool)
-///   - Must call: encounter_ref.returnFromMinigame(result)
-///   - Can delay via call_later() for final frame display
+/// - endGame(_success) : Call when minigame outcome is decided.
+///   Sets state = RESOLVE, fills result, resets resolve_timer.
+///   Does NOT call returnFromMinigame — that happens in Step RESOLVE.
 ///
 /// Rules Minigames MUST follow:
 /// ✗ Do NOT change rooms
 /// ✗ Do NOT access/modify global overworld state directly
 /// ✗ Do NOT create persistent instances
-/// ✗ Do NOT modify encounter_ref except for endGame callback
+/// ✗ Do NOT call returnFromMinigame except from Step RESOLVE handler
+/// ✗ Do NOT use call_later for the return — use the resolve_timer pattern
 ///
 /// What Minigames CAN do:
 /// ✓ Use state machines for gameplay
 /// ✓ Create temporary instances (destroyed when minigame ends)
-/// ✓ Read encounter_ref for metadata
+/// ✓ Read context fields (difficulty, boy_guid, boy_sprite)
 /// ✓ Use timers, animations, any GameMaker features
 ///
 /// ============================================================
@@ -110,8 +134,8 @@
 ///
 /// After minigame completes and world is restored:
 ///
-///     var result = getLastEncounterResult();
-///     
+///     var result = oEncounterController.last_result;
+///
 ///     if (result.success) {
 ///         // Victory - award points, items, etc
 ///         player_score += 100;
@@ -126,8 +150,7 @@
 ///         success: true,
 ///         score: 500,
 ///         time_taken: 120,
-///         perfect: true,
-///         custom_data: value
+///         perfect: true
 ///     };
 ///
 /// ============================================================
@@ -141,7 +164,7 @@
 ///     global.encounter_registry = {
 ///         baseball: {
 ///             obj: oMG_Baseball,
-///             duration: 300,
+///             duration: 300,      // load-bearing: watchdog = duration * 2
 ///             difficulty: 1,
 ///             tags: ["reaction", "timing"],
 ///             name: "Catch!"
@@ -155,26 +178,32 @@
 ///         }
 ///     };
 ///
+/// NOTE: duration is load-bearing. The watchdog timer on
+/// oEncounterController fires at duration * 2, forcing a failure
+/// result if the minigame hangs. Set it accurately.
+///
 /// ============================================================
 /// 6. ENCOUNTER CONTROLLER API
 /// ============================================================
-///
-/// Direct EncounterController functions (rarely needed):
 ///
 /// oEncounterController.startEncounter(_id)
 ///     - Begin minigame by registry ID
 ///     - Returns: true if successful
 ///
 /// oEncounterController.returnFromMinigame(_result)
-///     - Called BY minigame when done
-///     - Handles world restoration
-///     - Transitions back to overworld
-///     - DO NOT call manually
+///     - Called BY the minigame's Step RESOLVE handler
+///     - Handles world restoration and transition back
+///     - DO NOT call manually from outside minigame Step
 ///
-/// oEncounterController.state
-///     - Current state (EncounterState enum)
-///     - IDLE, TRANSITION_OUT, LOADING_MINIGAME, IN_MINIGAME, 
-///       TRANSITION_IN, RESTORING
+/// oEncounterController.state  (EncounterState enum)
+///     - IDLE          : No active encounter
+///     - TRANSITIONING : Going to or from minigame room
+///     - IN_MINIGAME   : Minigame is running (watchdog active)
+///
+/// oEncounterController.encounter_context
+///     - Struct set by caller before startEncounter
+///     - Passed to active minigame as context (read-only)
+///     - Cleared to {} when encounter ends
 ///
 /// oEncounterController.last_result
 ///     - Struct: result of last completed minigame
@@ -208,37 +237,72 @@
 ///
 /// --- Create Event ---
 /// enum MG_ClickerState { WAIT, PLAYING, RESOLVE }
-/// 
-/// state = MG_ClickerState.WAIT;
-/// result = undefined;
+///
+/// state         = MG_ClickerState.WAIT;
+/// result        = undefined;
 /// encounter_ref = undefined;
-/// 
-/// timer = 0;
-/// clicks = 0;
+/// context       = {};
+/// resolve_timer = 0;
+///
+/// clicks       = 0;
 /// target_clicks = 10;
-/// time_limit = 180;  // 3 seconds
-/// 
+/// time_limit    = 180;  // 3 seconds
+/// elapsed_time  = 0;
+/// result_text   = "";
+///
 /// function endGame(_success) {
-///     state = MG_ClickerState.RESOLVE;
-///     result = { success: _success, clicks: clicks };
-///     call_later(0.1, time_source_units_seconds, 
-///         function() { encounter_ref.returnFromMinigame(result); });
+///     if (is_undefined(encounter_ref)) return;
+///     result      = { success: _success, clicks: clicks };
+///     result_text = _success ? "SUCCESS!" : "MISS!";
+///     state       = MG_ClickerState.RESOLVE;
+///     resolve_timer = 0;
 /// }
 ///
 /// --- Step Event ---
-/// timer++;
-/// if (timer > time_limit) endGame(false);
-/// if (mouse_check_button_pressed(mb_left)) {
-///     clicks++;
-///     if (clicks >= target_clicks) endGame(true);
+/// elapsed_time++;
+///
+/// if (state == MG_ClickerState.RESOLVE) {
+///     resolve_timer++;
+///     if (resolve_timer >= MINIGAME_RESOLVE_FRAMES) {
+///         encounter_ref.returnFromMinigame(result);
+///         instance_destroy();
+///     }
+///     exit;
+/// }
+///
+/// if (state == MG_ClickerState.WAIT) {
+///     state = MG_ClickerState.PLAYING;
+/// }
+///
+/// if (state == MG_ClickerState.PLAYING) {
+///     if (elapsed_time > time_limit) endGame(false);
+///     if (mouse_check_button_pressed(mb_left)) {
+///         clicks++;
+///         if (clicks >= target_clicks) endGame(true);
+///     }
 /// }
 ///
 /// --- Draw_64 Event ---
 /// draw_set_halign(fa_center);
-/// draw_text(320, 180, "Clicks: " + string(clicks) + "/" + 
+/// draw_text(320, 180, "Clicks: " + string(clicks) + "/" +
 ///     string(target_clicks));
-/// draw_text(320, 200, "Time: " + 
-///     string((time_limit - timer) div 60));
+/// draw_text(320, 200, "Time: " +
+///     string((time_limit - elapsed_time) div 60));
+///
+/// if (state == MG_ClickerState.RESOLVE) {
+///     draw_set_color(c_yellow);
+///     draw_text(320, 140, result_text);
+///     draw_text(320, 160, "(Returning in 5 seconds)");
+///     draw_set_color(c_white);
+/// }
+///
+/// if (global.debug_mode) {
+///     draw_set_halign(fa_left);
+///     draw_set_color(c_gray);
+///     draw_text(10, 10, "STATE: " + string(state));
+///     draw_text(10, 25, "CLICKS: " + string(clicks));
+///     draw_set_color(c_white);
+/// }
 /// draw_set_halign(fa_left);
 ///
 /// --- Register in encounter_registry ---
@@ -251,6 +315,11 @@
 /// };
 ///
 /// --- Trigger from overworld ---
-/// triggerEncounter("clicker");
+/// oEncounterController.encounter_context = {
+///     difficulty: 1,
+///     boy_guid:   _boy.guid,
+///     boy_sprite: _boy.sprite_index
+/// };
+/// oEncounterController.startEncounter("clicker");
 ///
 /// ============================================================

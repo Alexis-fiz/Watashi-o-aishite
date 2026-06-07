@@ -1,11 +1,8 @@
 /// oEncounterController : Create
 enum EncounterState {
     IDLE,
-    TRANSITION_OUT,
-    LOADING_MINIGAME,
-    IN_MINIGAME,
-    TRANSITION_IN,
-    RESTORING
+    TRANSITIONING,
+    IN_MINIGAME
 }
 
 state = EncounterState.IDLE;
@@ -16,23 +13,28 @@ world_snapshot = [];
 return_room = -1;
 last_result = undefined;
 pending_follower = undefined;
-
-is_restoring = false;
+encounter_context = {};
+minigame_watchdog_timer = 0;
 
 /// Start an encounter by ID from registry
 function startEncounter(_id) {
     current_encounter_id = _id;
     current_encounter = getEncounterDef(_id);
-    
+    minigame_watchdog_timer = 0;
+
+    if (!is_struct(encounter_context)) {
+        encounter_context = {};
+    }
+
     show_debug_message("[ENCOUNTER] Starting encounter: " + _id);
-    
+
     if (is_undefined(current_encounter)) {
         show_debug_message("[ENCOUNTER] ERROR: Encounter '" + _id + "' not found in registry!");
         return false;
     }
-    
+
     show_debug_message("[ENCOUNTER] Encounter object: " + string(current_encounter.obj));
-    state = EncounterState.TRANSITION_OUT;
+    state = EncounterState.TRANSITIONING;
     goToMinigameRoom();
     return true;
 }
@@ -62,34 +64,35 @@ function saveWorldState() {
 function restoreWorldState() {
     var len = array_length(world_snapshot);
     show_debug_message("[ENCOUNTER] Restoring world state: " + string(len) + " objects");
-    
+
+    // Persistent rooms preserve existing instances — destroy them before recreating from snapshot
+    with (oSerializable) instance_destroy();
+
     for (var i = 0; i < len; i++) {
         var data = world_snapshot[i];
-        
-        // Validate data structure
+
         if (!is_struct(data)) {
             show_debug_message("[ENCOUNTER] ERROR: Corrupted save data at index " + string(i) + " - not a struct");
             continue;
         }
-        
+
         if (!variable_struct_exists(data, "object")) {
             show_debug_message("[ENCOUNTER] ERROR: Corrupted save data at index " + string(i) + " - missing object field");
             continue;
         }
-        
+
         if (!variable_struct_exists(data, "x") || !variable_struct_exists(data, "y")) {
             show_debug_message("[ENCOUNTER] ERROR: Corrupted save data at index " + string(i) + " - missing position");
             continue;
         }
-        
+
         var inst = instance_create_layer(
             data.x,
             data.y,
             "Instances",
             data.object
         );
-        
-        // Validate deserialize function exists before calling
+
         if (variable_instance_exists(inst, "deserialize")) {
             if (is_callable(inst.deserialize)) {
                 inst.deserialize(data);
@@ -105,7 +108,8 @@ function restoreWorldState() {
 /// Called by minigame when it completes - handle result and return to overworld
 function returnFromMinigame(_result) {
     last_result = _result;
-    state = EncounterState.TRANSITION_IN;
+    state = EncounterState.TRANSITIONING;
+    encounter_context = {};
 
     show_debug_message("[ENCOUNTER] Minigame completed! Result: " + string(_result.success));
     show_debug_message("[ENCOUNTER] Returning to room: " + string(return_room));

@@ -10,8 +10,8 @@
   "name":"oMG_Baseball",
   "overriddenProperties":[],
   "parent":{
-    "name":"minigames",
-    "path":"folders/minigames.yy",
+    "name":"baseball",
+    "path":"folders/minigames/baseball.yy",
   },
   "parentObjectId":null,
   "persistent":false,

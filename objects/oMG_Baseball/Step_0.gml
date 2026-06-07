@@ -1,82 +1,60 @@
 /// oMG_Baseball : Step
-/// Main game loop - handles state machine and gameplay logic
-
 elapsed_time++;
 
-// === WAIT FOR THROW STATE ===
-if (state == MG_BaseballState.WAIT_FOR_THROW) {
-    timer++;
-    
-    if (timer >= throw_delay) {
-        show_debug_message("[BASEBALL] Ball throwing! Timer: " + string(timer));
-        state = MG_BaseballState.BALL_APPROACHING;
-        timer = 0;
-        ball_speed = 8;
+// === RESOLVE ===
+if (state == MG_BaseballState.RESOLVE) {
+    resolve_timer++;
+    if (resolve_timer >= MINIGAME_RESOLVE_FRAMES) {
+        encounter_ref.returnFromMinigame(result);
+        instance_destroy();
     }
+    exit;
 }
 
-// === BALL APPROACHING STATE ===
+// === WAIT FOR THROW ===
+if (state == MG_BaseballState.WAIT_FOR_THROW) {
+    timer++;
+    if (timer >= throw_delay) {
+        ball_ref = instance_create_layer(room_width div 2, 60, "Instances", oBaseball);
+        ball_ref.manager = id;
+        state = MG_BaseballState.BALL_APPROACHING;
+        show_debug_message("[BASEBALL] Ball thrown! ball=" + string(ball_ref));
+    }
+    exit;
+}
+
+// Guard: child objects destroyed unexpectedly (only checks once ball is in play)
+if (!instance_exists(ball_ref) || !instance_exists(batter_ref)) {
+    endGame(false);
+    exit;
+}
+
+// === BALL APPROACHING ===
 if (state == MG_BaseballState.BALL_APPROACHING) {
-    ball_y += ball_speed;
-    
-    // Check if ball enters swing zone
-    if (ball_y >= player_y - 60) {
+    if (ball_ref.y >= batter_ref.y - 100) {
         state = MG_BaseballState.BALL_IN_SWING_ZONE;
     }
-    
-    // Check if ball passes player (miss)
-    if (ball_y > player_y + 100) {
+    if (ball_ref.y > batter_ref.y + 80) {
         endGame(false);
     }
+    exit;
 }
 
 // === BALL IN SWING ZONE ===
 if (state == MG_BaseballState.BALL_IN_SWING_ZONE) {
-    ball_y += ball_speed;
-    
-    // Input handling
-    if (keyboard_check_pressed(vk_space) && swing_cooldown <= 0) {
-        swing_ready = true;
-        state = MG_BaseballState.THROW_ANIMATION;
-        swing_cooldown = 30;
+    if (keyboard_check_pressed(vk_space)) {
+        var dist = point_distance(ball_ref.x, ball_ref.y, batter_ref.x, batter_ref.y);
+        batter_ref.is_swinging = true;
+        endGame(dist < swing_radius);
+        exit;
     }
-    
-    // Check if ball passed without swing
-    if (ball_y > player_y + 100) {
+    if (ball_ref.y > batter_ref.y + 80) {
         endGame(false);
     }
+    exit;
 }
 
-// === THROW ANIMATION STATE ===
-if (state == MG_BaseballState.THROW_ANIMATION) {
-    // Check if ball is still in catchable zone
-    var distance = point_distance(player_x, player_y, ball_x, ball_y);
-    
-    if (distance < 80) {  // Catch radius
-        endGame(true);
-    } else {
-        endGame(false);
-    }
-}
-
-// Handle swing cooldown
-if (swing_cooldown > 0) {
-    swing_cooldown--;
-}
-
-// Time limit
-if (elapsed_time >= time_limit && state != MG_BaseballState.RESOLVE) {
+// Time limit fallback
+if (elapsed_time >= time_limit) {
     endGame(false);
 }
-
-// Player movement (left/right)
-var move_speed = 5;
-if (keyboard_check(vk_left)) {
-    player_x -= move_speed;
-}
-if (keyboard_check(vk_right)) {
-    player_x += move_speed;
-}
-
-// Clamp player to bounds
-player_x = clamp(player_x, 100, room_width - 100);

@@ -10,6 +10,20 @@ function initEncounterRegistry() {
             difficulty: 1,
             tags: ["reaction", "timing"],
             name: "Catch!"
+        },
+        rhythm: {
+            obj: oMG_Rhythm,
+            duration: 900,  // load-bearing: watchdog = duration * 2 (~30s, safely above ~21s play + 5s resolve)
+            difficulty: 2,
+            tags: ["rhythm", "timing"],
+            name: "Love Beat"
+        },
+        cafeteria: {
+            obj: oMG_Cafeteria,
+            duration: 600,  // 1.5s countdown + 6s play + 5s resolve, watchdog at 1200
+            difficulty: 2,
+            tags: ["balance", "dodging", "movement"],
+            name: "Don't Drop It!"
         }
     };
 }

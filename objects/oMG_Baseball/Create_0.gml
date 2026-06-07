@@ -1,63 +1,53 @@
 /// oMG_Baseball : Create
-/// Reference minigame implementation following the EncounterSkill_Core contract
-
 // REQUIRED: State machine
 enum MG_BaseballState {
     WAIT_FOR_THROW,
     BALL_APPROACHING,
     BALL_IN_SWING_ZONE,
-    THROW_ANIMATION,
     RESOLVE
 }
 
 // REQUIRED: Contract variables
-state = MG_BaseballState.WAIT_FOR_THROW;
-result = undefined;
+state         = MG_BaseballState.WAIT_FOR_THROW;
+result        = undefined;
 encounter_ref = undefined;
+context       = {};
 
-// Minigame-specific variables
-timer = 0;
-throw_delay = 180;  // Frames before ball is thrown
-ball_x = room_width div 2;
-ball_y = 100;
-ball_speed = 0;
-player_x = room_width div 2;
-player_y = room_height - 100;
-swing_ready = false;
-swing_cooldown = 0;
+// Child object refs
+ball_ref   = noone;
+
+// Game config
+timer         = 0;
+throw_delay   = 90;    // 1.5s countdown before ball is thrown
+time_limit    = 300;
+elapsed_time  = 0;
+resolve_timer = 0;
+swing_radius  = 65;    // hit detection radius in room pixels
 
 // UI text
-title_text = "Catch the ball!";
-instruction_text = "Press SPACE to swing";
-result_text = "";
+title_text       = "Swing the bat!";
+instruction_text = "LEFT / RIGHT to move  |  SPACE to swing";
+result_text      = "";
 
-// Time tracking
-time_limit = 300;  // 5 seconds
-elapsed_time = 0;
+// Spawn batter immediately so player sees it as soon as the room starts
+batter_ref = instance_create_layer(room_width div 2, room_height - 80, "Instances", oBatter);
 
-show_debug_message("[BASEBALL] Minigame created! Room size: " + string(room_width) + "x" + string(room_height));
-show_debug_message("[BASEBALL] encounter_ref is: " + string(is_undefined(encounter_ref)));
+show_debug_message("[BASEBALL] Manager created. Room: " + string(room_width) + "x" + string(room_height) + " batter=" + string(batter_ref));
 
-/// REQUIRED: End game callback - report result back to EncounterController
+/// REQUIRED: endGame callback — reports result to EncounterController
 function endGame(_success) {
     if (is_undefined(encounter_ref)) {
         show_debug_message("[BASEBALL] ERROR: endGame called but encounter_ref is undefined!");
         return;
     }
-    
+
+    if (instance_exists(ball_ref))   instance_destroy(ball_ref);
+    if (instance_exists(batter_ref)) instance_destroy(batter_ref);
+
+    result      = { success: _success, timestamp: current_time };
+    result_text = _success ? "HIT!" : "MISS!";
+    state       = MG_BaseballState.RESOLVE;
+    resolve_timer = 0;
+
     show_debug_message("[BASEBALL] Game ended! Success: " + string(_success));
-    
-    state = MG_BaseballState.RESOLVE;
-    result_text = _success ? "SUCCESS!" : "MISS!";
-    result = {
-        success: _success,
-        timestamp: current_time
-    };
-    
-    // Delay slightly before calling back to allow final draw frame
-    call_later(0.1, time_source_units_seconds, function() {
-        if (is_undefined(encounter_ref)) return;
-        show_debug_message("[BASEBALL] Calling returnFromMinigame()");
-        encounter_ref.returnFromMinigame(result);
-    });
 }

@@ -142,6 +142,12 @@ function scr_capture_manager_trigger_encounter(_boy_inst) {
     with (_boy_inst) { captureBoy(); }
 
     if (instance_exists(oEncounterController)) {
+        var _enc_def = getEncounterDef(_encounter_id);
+        oEncounterController.encounter_context = {
+            difficulty:  is_undefined(_enc_def) ? 1 : _enc_def.difficulty,
+            boy_guid:    oEncounterController.pending_follower.guid,
+            boy_sprite:  oEncounterController.pending_follower.sprite
+        };
         oEncounterController.startEncounter(_encounter_id);
         return true;
     }

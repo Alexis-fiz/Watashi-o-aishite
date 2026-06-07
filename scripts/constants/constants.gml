@@ -49,3 +49,6 @@ enum TRANS_TYPE {
 	STAR,
 	WIPE
 }
+
+// Minigame result display duration (frame-counted RESOLVE phase)
+#macro MINIGAME_RESOLVE_FRAMES 300  // 5 seconds @ 60fps

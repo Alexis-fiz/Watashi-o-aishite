@@ -1,60 +1,49 @@
-/// oMG_Baseball : Draw_64
-/// Draw UI and debug info (640x360 GUI layer)
+/// oMG_Baseball : Draw GUI
+// HUD overlay only — ball and batter draw themselves in room space
 
-var gui_width = 640;
-var gui_height = 360;
+var gw = display_get_gui_width();
+var gh = display_get_gui_height();
 
 draw_set_halign(fa_center);
-draw_set_valign(fa_middle);
+draw_set_valign(fa_top);
 draw_set_color(c_white);
 
 // Title
-draw_text(gui_width div 2, 30, title_text);
+draw_text(gw div 2, 20, title_text);
 
-// Instructions
-draw_set_color(c_gray);
-draw_text(gui_width div 2, 50, instruction_text);
-draw_text(gui_width div 2, 65, "Use LEFT/RIGHT arrows to move");
-draw_set_color(c_white);
+// Instructions (hidden once ball is in play)
+if (state == MG_BaseballState.WAIT_FOR_THROW) {
+    draw_set_color(c_gray);
+    draw_text(gw div 2, 40, instruction_text);
+    draw_set_color(c_white);
+}
 
-// Player (larger rectangle for visibility)
-draw_set_color(c_blue);
-draw_rectangle(player_x - 25, player_y - 15, player_x + 25, player_y + 15, false);
-draw_text(player_x, player_y, "PLAYER");
-draw_set_color(c_white);
-
-// Ball (larger circle for visibility)
-draw_set_color(c_red);
-draw_circle(ball_x, ball_y, 12, false);
-draw_text(ball_x, ball_y, "BALL");
-draw_set_color(c_white);
-
-// Catch zone indicator
-draw_set_color(c_lime);
-draw_circle(player_x, player_y, 80, true);
-draw_set_color(c_white);
-
-// Time remaining
+// Timer countdown
 var time_remaining = max(0, time_limit - elapsed_time);
-var time_seconds = time_remaining / 60;
 draw_set_halign(fa_right);
-draw_text(gui_width - 20, 20, "TIME: " + string_format(time_seconds, 3, 1) + "s");
+draw_text(gw - 16, 20, string_format(time_remaining / 60, 1, 1) + "s");
 
-// State display for debugging
-draw_set_halign(fa_left);
-draw_set_color(c_gray);
-draw_text(10, 10, "STATE: " + string(state));
-draw_text(10, 25, "ELAPSED: " + string(elapsed_time) + "/" + string(time_limit));
-draw_set_color(c_white);
+// Debug overlay
+if (global.debug_mode) {
+    draw_set_halign(fa_left);
+    draw_set_color(c_aqua);
+    draw_text(8, 8, "STATE: " + string(state));
+    draw_text(8, 22, "ELAPSED: " + string(elapsed_time));
+    if (instance_exists(ball_ref) && instance_exists(batter_ref)) {
+        var dist = point_distance(ball_ref.x, ball_ref.y, batter_ref.x, batter_ref.y);
+        draw_text(8, 36, "DIST: " + string(floor(dist)) + " / " + string(swing_radius));
+    }
+    draw_set_color(c_white);
+}
 
-// Result text (when game ends)
+// Result overlay
 if (state == MG_BaseballState.RESOLVE) {
-    draw_set_color(c_yellow);
     draw_set_halign(fa_center);
-    draw_text(gui_width div 2, gui_height div 2, result_text);
-    draw_text(gui_width div 2, gui_height div 2 + 40, "(Returning in 1 second)");
+    draw_set_valign(fa_middle);
+    draw_set_color(result.success ? c_lime : c_red);
+    draw_text(gw div 2, gh div 2, result_text);
+    draw_set_color(c_white);
 }
 
 draw_set_halign(fa_left);
-draw_set_color(c_white);
-
+draw_set_valign(fa_top);

@@ -24,4 +24,5 @@ active_game = instance_create_layer(
 // Pass reference to controller so minigame can call back
 if (instance_exists(active_game)) {
     active_game.encounter_ref = oEncounterController;
+    active_game.context = oEncounterController.encounter_context;
 }
