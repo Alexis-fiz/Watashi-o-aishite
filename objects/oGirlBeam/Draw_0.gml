@@ -4,15 +4,15 @@ if (!instance_exists(owner))  { instance_destroy(); exit; }
 //==================================================
 // TARGET POSITION (boy chest/eyes)
 //==================================================
-var ex = target.x - 20;
-var ey = target.y - 234;
+var ex = target.x - BEAM_GIRL_TARGET_OFFSET_X;
+var ey = target.y - BEAM_GIRL_TARGET_OFFSET_Y;
 
 //==================================================
-// EYE POSITIONS (girl, slightly lower than player)
+// EYE POSITIONS (girl)
 //==================================================
-var eye_y = owner.y - 235;
-var left_eye_x  = owner.x - 18;
-var right_eye_x = owner.x - 18;
+var eye_y       = owner.y - BEAM_GIRL_EYE_OFFSET_Y;
+var left_eye_x  = owner.x - BEAM_GIRL_EYE_OFFSET_X;
+var right_eye_x = owner.x - BEAM_GIRL_EYE_OFFSET_X;
 
 //==================================================
 // DIRECTIONS

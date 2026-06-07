@@ -61,15 +61,44 @@ function saveWorldState() {
 /// Restore all serializable objects after minigame
 function restoreWorldState() {
     var len = array_length(world_snapshot);
+    show_debug_message("[ENCOUNTER] Restoring world state: " + string(len) + " objects");
+    
     for (var i = 0; i < len; i++) {
         var data = world_snapshot[i];
+        
+        // Validate data structure
+        if (!is_struct(data)) {
+            show_debug_message("[ENCOUNTER] ERROR: Corrupted save data at index " + string(i) + " - not a struct");
+            continue;
+        }
+        
+        if (!variable_struct_exists(data, "object")) {
+            show_debug_message("[ENCOUNTER] ERROR: Corrupted save data at index " + string(i) + " - missing object field");
+            continue;
+        }
+        
+        if (!variable_struct_exists(data, "x") || !variable_struct_exists(data, "y")) {
+            show_debug_message("[ENCOUNTER] ERROR: Corrupted save data at index " + string(i) + " - missing position");
+            continue;
+        }
+        
         var inst = instance_create_layer(
             data.x,
             data.y,
             "Instances",
             data.object
         );
-        inst.deserialize(data);
+        
+        // Validate deserialize function exists before calling
+        if (variable_instance_exists(inst, "deserialize")) {
+            if (is_callable(inst.deserialize)) {
+                inst.deserialize(data);
+            } else {
+                show_debug_message("[ENCOUNTER] WARNING: " + string(data.object) + " has deserialize but not callable");
+            }
+        } else {
+            show_debug_message("[ENCOUNTER] WARNING: " + string(data.object) + " has no deserialize() function");
+        }
     }
 }
 
@@ -81,26 +110,11 @@ function returnFromMinigame(_result) {
     show_debug_message("[ENCOUNTER] Minigame completed! Result: " + string(_result.success));
     show_debug_message("[ENCOUNTER] Returning to room: " + string(return_room));
 
-    // Destroy minigame host and any remaining minigame instances
     with (oMinigameHost) instance_destroy();
 
     global.targetRoom = return_room;
-    global.scene_mode = "overworld";
-    restoreWorldState();
-
-    if (!is_undefined(pending_follower)) {
-        if (_result.success) {
-            // Boy captured — add him as a follower on the restored player.
-            if (instance_exists(oPlayer)) {
-                array_push(oPlayer.followers, pending_follower);
-            }
-        } else {
-            // Minigame failed — re-spawn the boy with fresh state so the player can try again.
-            // Create_0 initialises love_progress = 0 automatically.
-            instance_create_layer(pending_follower.x, pending_follower.y, "Instances", oSchoolBoy);
-        }
-        pending_follower = undefined;
-    }
+    global.scene_mode = "returning";
+    // pending_follower is consumed by spawnCurrentFloor after the world restores in the correct room
 
     startTransition(TRANS_TYPE.SLIDE);
 }

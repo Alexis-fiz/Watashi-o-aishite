@@ -1,6 +1,5 @@
 /// capture_manager.gml
 // Centralized capture/contest state manager for school boys.
-// Follows the scr_alert_manager pattern: init, update, check, end.
 
 function scr_capture_manager_init(_inst) {
     with (_inst) {
@@ -11,7 +10,6 @@ function scr_capture_manager_init(_inst) {
         if (!variable_instance_exists(id, "contest_active"))   contest_active   = false;
         if (!variable_instance_exists(id, "contest_progress")) contest_progress = 0;
         if (!variable_instance_exists(id, "contest_required")) contest_required = CONTEST_REQUIRED;
-        if (!variable_instance_exists(id, "contest_timer"))    contest_timer    = CONTEST_TIME_LIMIT;
     }
 }
 
@@ -33,7 +31,6 @@ function scr_capture_manager_start_contest(_boy_inst) {
     with (_boy_inst) {
         contest_active   = true;
         contest_progress = contest_required / 2;
-        contest_timer    = CONTEST_TIME_LIMIT;
     }
 }
 
@@ -59,7 +56,7 @@ function scr_capture_manager_check_contest_expired(_boy_inst) {
 }
 
 // Drains the progress bar each step — scaled by number of girls fighting back.
-// First girl: 1× drain. Each additional girl: +0.5× drain (diminishing returns).
+// First girl: 1x drain. Each additional girl: +0.25x (diminishing returns).
 function scr_capture_manager_update(_boy_inst) {
     with (_boy_inst) {
         if (contest_active) {
@@ -75,14 +72,16 @@ function scr_capture_manager_end_contest(_boy_inst) {
     with (_boy_inst) {
         contest_active   = false;
         contest_progress = 0;
-        contest_timer    = CONTEST_TIME_LIMIT;
         girl_joining     = false;
     }
 }
 
-// Loss path: destroys both the boy and all joined girls without triggering a minigame.
+// Loss path: resets boy state so he can be targeted again this session.
 function scr_capture_manager_fail_contest(_boy_inst) {
-    if (!instance_exists(_boy_inst)) exit;
+    if (!instance_exists(_boy_inst)) {
+        show_debug_message("[CAPTURE] ERROR: scr_capture_manager_fail_contest called with destroyed instance");
+        return;
+    }
 
     // Destroy girls that joined.
     if (variable_instance_exists(_boy_inst, "alerted_girls")) {
@@ -95,13 +94,22 @@ function scr_capture_manager_fail_contest(_boy_inst) {
         }
     }
 
-    // Destroy the boy (marks removed in floor_runtime so it doesn't respawn).
-    with (_boy_inst) { captureBoy(); }
+    // Reset the boy so he can be targeted again.
+    scr_capture_manager_reset(_boy_inst);
+    with (_boy_inst) {
+        girl_joining  = false;
+        alert_nearby  = false;
+        alerted_girls = [];
+    }
 }
 
 // Win path: saves follower data, destroys joined girls, removes boy, starts encounter.
-// _boy_inst.encounter_id (optional string) selects the minigame; falls back to a random one.
 function scr_capture_manager_trigger_encounter(_boy_inst) {
+    if (!instance_exists(_boy_inst)) {
+        show_debug_message("[CAPTURE] ERROR: scr_capture_manager_trigger_encounter called with destroyed instance");
+        return false;
+    }
+
     var _encounter_id = variable_instance_exists(_boy_inst, "encounter_id")
         ? _boy_inst.encounter_id
         : getRandomEncounter();
@@ -110,10 +118,14 @@ function scr_capture_manager_trigger_encounter(_boy_inst) {
     if (instance_exists(oEncounterController)) {
         oEncounterController.pending_follower = {
             sprite:       _boy_inst.sprite_index,
+            guid:         _boy_inst.guid,
             x:            _boy_inst.x,
             y:            _boy_inst.y,
             hover_offset: random(1000)
         };
+    } else {
+        show_debug_message("[CAPTURE] ERROR: EncounterController does not exist");
+        return false;
     }
 
     // Destroy girls that joined the contest.
@@ -131,7 +143,10 @@ function scr_capture_manager_trigger_encounter(_boy_inst) {
 
     if (instance_exists(oEncounterController)) {
         oEncounterController.startEncounter(_encounter_id);
+        return true;
     }
+
+    return false;
 }
 
 function scr_capture_manager_reset(_boy_inst) {
@@ -141,6 +156,5 @@ function scr_capture_manager_reset(_boy_inst) {
         love_progress    = 0;
         contest_active   = false;
         contest_progress = 0;
-        contest_timer    = CONTEST_TIME_LIMIT;
     }
 }

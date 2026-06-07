@@ -73,14 +73,12 @@ if (being_targeted) {
                     }
                 }
             }
-        }
-        //--------------------------------------------------
-        // APPLY ALERT
-        //--------------------------------------------------
-        for (var i = 0; i < array_length(alerted_girls); i++) {
-            var girl = alerted_girls[i];
-            if (instance_exists(girl)) {
-                scr_alert_manager_set_alert(girl, id, join_delay, 60);
+            // Alert each girl once on detection — not every step
+            for (var i = 0; i < array_length(alerted_girls); i++) {
+                var girl = alerted_girls[i];
+                if (instance_exists(girl)) {
+                    scr_alert_manager_set_alert(girl, id, join_delay, NPC_ALERT_RECOVER_TIME);
+                }
             }
         }
         //--------------------------------------------------
@@ -93,7 +91,7 @@ if (being_targeted) {
                 for (var i = 0; i < array_length(alerted_girls); i++) {
                     var girl = alerted_girls[i];
                     if (instance_exists(girl)) {
-                        scr_alert_manager_set_alert(girl, id, 0, 60);
+                        scr_alert_manager_set_alert(girl, id, 0, NPC_ALERT_RECOVER_TIME);
                     }
                 }
             }
@@ -135,5 +133,6 @@ if (!being_targeted && !girl_joining && !contest_active) {
 // CAPTURED (Happy Path)
 //==================================================
 if (captured) {
+    captured = false;  // prevent re-entry if encounter fails to start
     scr_capture_manager_trigger_encounter(id);
 }

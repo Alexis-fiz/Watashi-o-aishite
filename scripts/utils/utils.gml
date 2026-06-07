@@ -44,33 +44,11 @@ function scr_set_internal_resolution(_w, _h) {
 }
 function log() {
 	var date = date_current_datetime();
-	var time = string(date_get_hour(date)) + ":" + string(date_get_minute(date)) + ":" + string(current_time);
+	var time = string(date_get_hour(date)) + ":" + string(date_get_minute(date)) + ":" + string(date_get_second(date));
 	var str = "[" + time + "]  ";
 
 	for (var a=0; a < argument_count; a++) {
 		str += string(argument[a]);
 	}
 	show_debug_message(str);
-}
-
-function wait(_seconds, _callback = undefined) {
-    var _timer = {
-        time: 0,
-        duration: _seconds,
-        callback: _callback,
-        is_finished: false,
-        update: function() {
-            if (is_finished) return true; 
-            time += delta_time / 1000000;
-            if (time >= duration) {
-                is_finished = true;
-                if (is_callable(callback)) {
-                    callback();
-                }
-                return true;
-            }
-            return false;
-        }
-    };
-    return _timer; 
 }

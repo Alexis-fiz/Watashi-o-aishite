@@ -10,13 +10,36 @@ function ensureFloorRuntimeExists(_floor_id) {
 function spawnCurrentFloor() {
     var floor_id = global.current_floor_id;
 
-    var def = global.floor_defs[$ floor_id];
-    var runtime = global.floor_runtime[$ floor_id];
-
     ensureFloorRuntimeExists(floor_id);
 
+    var def     = global.floor_defs[$ floor_id];
+    var runtime = global.floor_runtime[$ floor_id];
+
     if (global.scene_mode == "returning") {
-        restoreWorldState();
+        oEncounterController.restoreWorldState();
+
+        // Resolve the captured boy: add as follower on success, respawn on failure
+        if (!is_undefined(oEncounterController.pending_follower)) {
+            var _pf = oEncounterController.pending_follower;
+            if (oEncounterController.last_result.success) {
+                if (instance_exists(oPlayer) && array_length(oPlayer.followers) < FOLLOWER_MAX_COUNT) {
+                    array_push(oPlayer.followers, _pf);
+                }
+            } else {
+                // Unmark from removed so boy respawns on future floor visits
+                var _r = global.floor_runtime[$ floor_id];
+                for (var _i = 0; _i < array_length(_r.removed); _i++) {
+                    if (_r.removed[_i] == _pf.guid) {
+                        array_delete(_r.removed, _i, 1);
+                        break;
+                    }
+                }
+                var _boy = instance_create_layer(_pf.x, _pf.y, "Instances", oSchoolBoy);
+                _boy.guid = _pf.guid;
+            }
+            oEncounterController.pending_follower = undefined;
+        }
+
         global.scene_mode = "normal";
         return;
     }
@@ -24,12 +47,12 @@ function spawnCurrentFloor() {
     if (global.scene_mode == "minigame") {
         return;
     }
-	
-	if (global.scene_mode == "initial") {
-	    spawnPlayer(def);
-	    spawnBoys(def, runtime);
-	    spawnGirls(def, runtime);
-	}
+
+    if (global.scene_mode == "normal") {
+        spawnPlayer(def);
+        spawnBoys(def, runtime);
+        spawnGirls(def, runtime);
+    }
 }
 
 function spawnPlayer(_def) {

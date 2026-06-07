@@ -31,5 +31,9 @@ if (is_hovered) {
 }
 
 if (is_hovered && mouse_check_button_pressed(mb_left)) {
-	playerTransitionToRoom(TRANS_TYPE.SLIDE, rm_school_floor2)
+    if (variable_struct_exists(global.floor_defs, "school_floor2")) {
+        playerTransitionToRoom(TRANS_TYPE.SLIDE, rm_school_floor2);
+    } else {
+        show_debug_message("[ARROW] floor2 not yet defined — transition blocked");
+    }
 }

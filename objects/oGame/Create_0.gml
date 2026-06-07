@@ -2,6 +2,8 @@ game_set_speed(60, gamespeed_fps);
 
 gpu_set_texfilter(false);
 
+global.debug_mode = false;
+
 view_enabled = true;
 view_visible[0] = true;
 
@@ -58,7 +60,8 @@ global.lane_count = 5;
 global.lane_y = array_create(global.lane_count);
 
 global.current_floor_id = "school_floor1";
-global.scene_mode = "initial";
+// Scene mode: "normal" = regular gameplay, "minigame" = in minigame room, "returning" = restored snapshot
+global.scene_mode = "normal";
 global.floor_defs = {};
 global.floor_runtime = {};
 

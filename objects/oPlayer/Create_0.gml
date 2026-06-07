@@ -3,7 +3,7 @@ move_speed_run  = 4;
 move_speed   = 0;
 accel = 0.15;
 
-screen_center_x = display_get_width() * 0.5;
+screen_center_x = RESOLUTION_WIDTH * 0.5;
 
 facing = 1;
 

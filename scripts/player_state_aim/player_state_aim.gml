@@ -2,16 +2,19 @@ function PlayerStateAim() {
     move_speed = 0;
     sprite_index = sAiming;
 
+    // CRITICAL: Validate target still exists
     if (target == noone || !instance_exists(target)) {
         current_state = PlayerStateFree;
         target = noone;
+        if (instance_exists(active_beam)) instance_destroy(active_beam);
+        active_beam = noone;
         return;
     }
 
     var turn_direction = x - target.x;
     with (target) {
         if (movement_pause_timer <= 0) {
-            movement_pause_timer = 50;
+            movement_pause_timer = PLAYER_AIM_FREEZE_FRAMES;
         }
         facing = sign(turn_direction);
         image_xscale = facing;

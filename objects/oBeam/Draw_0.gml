@@ -8,17 +8,23 @@ if (!instance_exists(owner)) {
     exit;
 }
 
+// CRITICAL: Verify oPlayer still exists before accessing
+if (!instance_exists(oPlayer)) {
+    instance_destroy();
+    exit;
+}
+
 //==================================================
 // TARGET POSITION
 //==================================================
-var _target = oPlayer.facing ? 20: - 20;
+var _target = oPlayer.facing ? BEAM_PLAYER_OFFSET_X: -BEAM_PLAYER_OFFSET_X;
 var ex = target.x - _target;
 var ey = target.y - 234;
 
 //==================================================
 // EYE POSITIONS
 //==================================================
-var eye_y = owner.y - 235;
+var eye_y = owner.y - BEAM_PLAYER_OFFSET_Y;
 var _right = oPlayer.facing ? facing_right_left_eye: facing_left_left_eye;
 var _left = oPlayer.facing ? facing_right_right_eye: facing_left_right_eye;
 

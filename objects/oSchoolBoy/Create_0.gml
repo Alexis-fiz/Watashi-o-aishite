@@ -18,7 +18,7 @@ captured = false;
 
 girl_joining = false;
 join_timer = -1;
-join_delay = 90;
+join_delay = NPC_GIRL_JOIN_DELAY;
 
 alert_nearby = false;
 alerted_girls = [];

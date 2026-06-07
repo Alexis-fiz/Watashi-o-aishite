@@ -28,7 +28,7 @@ function initializeFloors() {
                     object : oSchoolGirl
                 },
 				{
-                    guid : "girl_001",
+                    guid : "girl_002",
                     x : 2450,
                     y : 0,
                     object : oSchoolGirl

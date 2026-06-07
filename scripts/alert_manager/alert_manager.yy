@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"playerStateBeam",
+  "%Name":"alert_manager",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"playerStateBeam",
+  "name":"alert_manager",
   "parent":{
     "name":"scripts",
     "path":"folders/scripts.yy",
